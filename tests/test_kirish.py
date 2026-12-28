@@ -12,6 +12,12 @@ from sayqal.kirish import imlo_belgilarini_tekisla
         ("O'Bauer", "OʼBauer"),
         ("O'Brayen", "OʼBrayen"),
         ("D'Artanyan", "DʼArtanyan"),
+        ("O'ZBEKISTON", "OʻZBEKISTON"),
+        ("G'OYA", "GʻOYA"),
+        ("TO'G'RI SO'Z", "TOʻGʻRI SOʻZ"),
+        ("OʼZBEKISTON", "OʻZBEKISTON"),
+        ("MA'NO", "MAʼNO"),
+        ("O'zbekiston", "Oʻzbekiston"),
         ("apostrofsiz matn", "apostrofsiz matn"),
     ],
 )

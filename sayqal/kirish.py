@@ -46,10 +46,13 @@ def glossariy_oqi(yol: Path) -> list[dict]:
     return natija
 
 
-# o/g dan keyingi apostrof — oʻ/gʻ harfi, LEKIN keyin bosh harf kelsa — tutuq (OʼBauer, OʼBrayen, DʼArtanyan):
-# oʻ/gʻ dan keyin bosh harf kelmaydi. zanjir.py `_apostrof` dagi istisno bilan bir xil (2026-11-27).
+# o/g dan keyingi apostrof — oʻ/gʻ harfi, LEKIN keyin bosh + kichik harf kelsa — tutuq (OʼBauer, OʼBrayen).
+# Butunlay bosh harfli so'zda (OʻZBEKISTON, GʻOYA) bosh harfdan keyin kichik harf kelmaydi — u oʻ/gʻ bo'lib qoladi.
+# Bosh harfli xorijiy ismni (O'BAUER) shaklidan ajratib bo'lmaydi: u ham oʻ bo'ladi.
 BOSH_HARF = "A-ZА-ЯЁЎҚҒҲ"
-OG_APOSTROF = re.compile(rf"([oOgG])['`‘’ʼ](?![{BOSH_HARF}])")
+KICHIK_HARF = "a-zа-яёўқғҳ"
+XORIJIY_ISM = f"[{BOSH_HARF}][{KICHIK_HARF}]"
+OG_APOSTROF = re.compile(rf"([oOgG])['`‘’ʼ](?!{XORIJIY_ISM})")
 
 
 def imlo_belgilarini_tekisla(matn: str) -> str:
@@ -58,7 +61,7 @@ def imlo_belgilarini_tekisla(matn: str) -> str:
     Nashriyot standarti: GREAT_BOOKS_QOIDALAR.md, 2.2-band.
     Tarjimachilar ko'pincha oddiy apostrof yozadi. Buni oldindan tekislaymiz,
     aks holda hisobotda har bir oʻ/gʻ "o'zgarish" bo'lib ko'rinadi.
-    Bosh harf oldidagi apostrof (OʼBauer) tutuq bo'lib qoladi — OG_APOSTROF.
+    Xorijiy ismdagi apostrof (OʼBauer) tutuq bo'lib qoladi — OG_APOSTROF.
     """
     matn = OG_APOSTROF.sub("\\1ʻ", matn)
     matn = re.sub(r"(?<=\w)['`’](?=\w)", "ʼ", matn)

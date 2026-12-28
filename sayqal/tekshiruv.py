@@ -6,7 +6,7 @@ Har bir tekshiruv muharrir uchun ogohlantirish matnini qaytaradi.
 import difflib
 import re
 
-from .kirish import BOSH_HARF
+from .kirish import XORIJIY_ISM
 from .turlar import tur_nomi
 
 RAQAM = re.compile(r"\d+(?:[.,]\d+)?")
@@ -62,8 +62,8 @@ def tekshir(band: dict, natija: dict, glossariy: list[dict], daraja: str = "") -
         ogoh.append(f"«{daraja}» daraja uchun juda ko'p o'zgarish: so'zlarning {ulush:.0%} qismi o'zgargan")
 
     # 5. Imlo belgilari.
-    # Bosh harf oldidagi tutuq (OʼBauer) xato emas — kirish.OG_APOSTROF bilan bir xil istisno.
-    if re.search(rf"[oOgG](?:['`‘’]|ʼ(?![{BOSH_HARF}]))", taklif):
+    # Xorijiy ismdagi tutuq (OʼBauer) xato emas — kirish.OG_APOSTROF bilan bir xil istisno.
+    if re.search(rf"[oOgG](?:['`‘’]|ʼ(?!{XORIJIY_ISM}))", taklif):
         ogoh.append("oʻ/gʻ harfida noto'g'ri belgi (kerak: ʻ U+02BB)")
     # Nutq ikki abzatsga cho'zilgan bo'lsa, tarjimaning o'zida ham juft emas — faqat farq bo'lsa ogohlantirish.
     if taklif.count("«") - taklif.count("»") != tarjima.count("«") - tarjima.count("»"):
