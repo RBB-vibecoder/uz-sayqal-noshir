@@ -187,6 +187,21 @@ Har bir tuzatishingiz quyidagi turlardan biriga kiradi (nashriyot tahrir zanjiri
     else:
         glos_qatorlar = "(glossariy berilmagan)"
 
+    # Alohida o'zgaruvchilar: f-satr ichida xuddi shunday qo'shtirnoqli f-satr faqat Python 3.12+ da ishlaydi.
+    kitob_bolimi = f"""
+## Kitob qoidalari (nashriyot qoidalaridan ustun)
+
+{kitob_qoidalari.strip()}
+""" if kitob_qoidalari.strip() else ""
+    xarita_bolimi = f"""
+## Kitob xaritasi (bosh muharrir butun matnni o'qib tuzgan)
+
+Leytmotivlarni xaritada tanlangan shaklda bering, takroriy tiklarni kamaytiring, ovoz burilishlarini
+tekislamang, «Qoldiring» bo'limidagi topilmalarga tegmang.
+
+{xarita.strip()}
+""" if xarita.strip() else ""
+
     return f"""{kirish_qismi}
 
 ## Uslub: {u['nomi']}
@@ -208,18 +223,7 @@ sinonim bilan almashtirmang, qo'shimchalarini o'zbek grammatikasiga moslang
 ## Nashriyot qoidalari
 
 {qoidalar.strip()}
-{f"""
-## Kitob qoidalari (nashriyot qoidalaridan ustun)
-
-{kitob_qoidalari.strip()}
-""" if kitob_qoidalari.strip() else ""}{f"""
-## Kitob xaritasi (bosh muharrir butun matnni o'qib tuzgan)
-
-Leytmotivlarni xaritada tanlangan shaklda bering, takroriy tiklarni kamaytiring, ovoz burilishlarini
-tekislamang, «Qoldiring» bo'limidagi topilmalarga tegmang.
-
-{xarita.strip()}
-""" if xarita.strip() else ""}
+{kitob_bolimi}{xarita_bolimi}
 
 ## Javob
 

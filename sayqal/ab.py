@@ -20,6 +20,7 @@ import random
 from pathlib import Path
 
 from .kirish import hammasini_yukla, oqi_json, yoz_json
+from .yollar import QOIDALAR
 
 HAKAM_KORSATMA = """Siz o'zbek nasrining talabchan o'quvchisi va hakamisiz. juftlar.json da tarjima kitobdan abzatslar
 bor: asliyat (ingliz) va ikki o'zbekcha variant («1» va «2»). Qaysi variant qaysi muharrirniki — noma'lum,
@@ -37,7 +38,7 @@ Faqat shu faylga yozing. Oxirida bir qatorda: nechta 1, nechta 2, nechta teng.
 """
 
 
-QOIDALAR_FAYLI = Path(__file__).resolve().parent.parent / "qoidalar" / "nashriyot-qoidalari.md"
+QOIDALAR_FAYLI = QOIDALAR / "nashriyot-qoidalari.md"
 
 
 def muharrir_didi(qoidalar: Path = QOIDALAR_FAYLI) -> str:
@@ -121,9 +122,15 @@ def _word(juftlar: list[dict], yol: Path) -> None:
     hujjat.save(str(yol))
 
 
+def _standart_javob(papka: Path) -> Path:
+    """hakam.json bo'lsa — o'sha, bo'lmasa muharrir to'ldirgan juftlar.docx."""
+    hakam = papka / "hakam.json"
+    return hakam if hakam.exists() else papka / "juftlar.docx"
+
+
 def ab_hisobla(papka: Path, javob: Path | None = None) -> dict:
     kalit = oqi_json(papka / "kalit.json")
-    javob = javob or (papka / "hakam.json")
+    javob = javob or _standart_javob(papka)
     tanlovlar: dict[str, str] = {}
     sabablar: dict[str, str] = {}
     if javob.suffix == ".docx":
@@ -173,7 +180,7 @@ def bankga(papka: Path, javob: Path | None = None) -> int:
         yutqazgan_tomon = "2" if yutgan_tomon == "1" else "1"
         yozuvlar += _tahrir_yozuvlari(gaplarni_juftla(gaplar(juft[yutqazgan_tomon]), gaplar(juft[yutgan_tomon])),
                                       "muharrir koʻr tanlovi", kitob, f"§{juft['abzats']}")
-    javob = javob or (papka / "hakam.json")
+    javob = javob or _standart_javob(papka)
     if javob.suffix == ".docx":
         from docx import Document
         jadval = Document(str(javob)).tables[0]

@@ -19,9 +19,9 @@ import time
 from pathlib import Path
 
 from .ozbek_korpus import ADABIY_PAPKA, BOLAK_AJRATGICH, NGRAMM_BAZA, SOZ_ANDOZA, _ngramm_sql
+from .yollar import ILDIZ, QOIDALAR
 
-ILDIZ = Path(__file__).resolve().parent.parent
-KANON_ROYXATI = ILDIZ / "qoidalar" / "kanon-mualliflar.md"
+KANON_ROYXATI = QOIDALAR / "kanon-mualliflar.md"
 KANON_PAPKA = ILDIZ / "korpus" / "kanon"
 BYLINE_UZUNLIGI = 160      # muallif nomi asar boshida shu oraliqda bo'lsin
 # Boshida shular bo'lsa — muallif haqidagi kitob, asar emas.

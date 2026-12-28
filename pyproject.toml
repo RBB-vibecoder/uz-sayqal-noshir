@@ -1,0 +1,54 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "sayqal"
+version = "0.1.0"
+description = "Oʻzbek badiiy tarjimalari uchun yakuniy tahrirchi va imlo vositalari / Final-pass editor for Uzbek literary translations"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "Sayqal mualliflari" }]
+keywords = ["uzbek", "translation", "editing", "nlp", "orthography", "claude"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Programming Language :: Python :: 3",
+    "Topic :: Text Processing :: Linguistic",
+]
+# Asosiy buyruqlar (tekshir, oyna, tayyorla, hisobot, birlashtir) va uz_imlo tashqi kutubxonasiz ishlaydi.
+dependencies = []
+
+[project.optional-dependencies]
+api = ["anthropic>=2.13"]
+word = ["python-docx>=1.1"]
+korpus = ["duckdb>=2.0", "pyarrow>=20", "pymupdf>=1.24"]
+hammasi = ["sayqal[api,word,korpus]"]
+dev = ["pytest>=8"]
+
+[project.scripts]
+sayqal = "sayqal.buyruqlar:main"
+uz-imlo = "uz_imlo.__main__:main"
+
+[project.urls]
+Repository = "https://github.com/RBB-vibecoder/uz-sayqal-noshir"
+Issues = "https://github.com/RBB-vibecoder/uz-sayqal-noshir/issues"
+
+# Faqat shu roʻyxat: ish/, bank/, korpus/, jurnal/ dagi kitob matnlari arxivga hech qachon tushmasin.
+[tool.hatch.build.targets.sdist]
+only-include = [
+    "sayqal", "sayqal.py", "uz_imlo", "qoidalar", "tests", "namuna", "docs",
+    "LICENSE", "NOTICE", "README.md", "README.en.md", "CONTRIBUTING.md", "SINOV.md", "requirements.txt",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["sayqal", "uz_imlo"]
+
+[tool.hatch.build.targets.wheel.force-include]
+qoidalar = "sayqal/qoidalar"
+
+[tool.pytest.ini_options]
+testpaths = ["uz_imlo", "tests"]
+addopts = "--doctest-modules"

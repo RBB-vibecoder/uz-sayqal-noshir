@@ -1,0 +1,607 @@
+[
+ {
+  "id": 1,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 2,
+  "ozgarmagan": false,
+  "taklif": "",
+  "ozgarishlar": [
+   {
+    "oldin": "Unga arvohli uy",
+    "keyin": "Arvohli uy",
+    "tur": "olmosh",
+    "sabab": "«Unga … deb qoʻshib qoʻymoq» boshqaruvi notoʻgʻri; olmosh ortiqcha"
+   }
+  ],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 3,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 4,
+  "ozgarmagan": false,
+  "taklif": "",
+  "ozgarishlar": [
+   {
+    "oldin": "huvullab turdi",
+    "keyin": "huvillab turdi",
+    "tur": "imlo",
+    "sabab": "lugʻatdagi shakl — huvillamoq"
+   }
+  ],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 5,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 6,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 7,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 8,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 9,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 10,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 11,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 12,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 13,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 14,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 15,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 16,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 17,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 18,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 19,
+  "ozgarmagan": false,
+  "taklif": "",
+  "ozgarishlar": [
+   {
+    "oldin": "Naqadar goʻzal joy!",
+    "keyin": "Juda goʻzal joy!",
+    "tur": "AI slop",
+    "sabab": "«naqadar» — koʻrsatmada taqiqlangan bezak soʻz"
+   },
+   {
+    "oldin": "uch mil narida turadi",
+    "keyin": "uch mil narida joylashgan",
+    "tur": "uslub",
+    "sabab": "muharrir didi: uy haqida «joylashgan», «turadi» emas"
+   }
+  ],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 20,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 21,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 22,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 23,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 24,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 25,
+  "ozgarmagan": false,
+  "taklif": "",
+  "ozgarishlar": [
+   {
+    "oldin": "shu asab holati sabab",
+    "keyin": "shu asabiylik sabab",
+    "tur": "leksika",
+    "sabab": "muharrir lugʻati: «asabiylik», «asab holati» emas"
+   }
+  ],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 26,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 27,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 28,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 29,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 30,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 31,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 32,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": "Lugʻat qarori airy → «keng», lekin «katta, keng xona» takror boʻlardi, shuning uchun «havodor» qoldirildi; muharrir hal qilsin."
+ },
+ {
+  "id": 33,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 34,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 35,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 36,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 37,
+  "ozgarmagan": false,
+  "taklif": "",
+  "ozgarishlar": [
+   {
+    "oldin": "koʻzga oʻtkir uriladigan",
+    "keyin": "koʻzni oladigan",
+    "tur": "leksika",
+    "sabab": "«koʻzga oʻtkir urilmoq» — notoʻgʻri birikma"
+   }
+  ],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 38,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 39,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 40,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 41,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 42,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 43,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 44,
+  "ozgarmagan": false,
+  "taklif": "",
+  "ozgarishlar": [
+   {
+    "oldin": "dahshatli darajada ezib",
+    "keyin": "qattiq ezib",
+    "tur": "kalka",
+    "sabab": "«dahshatli darajada» — koʻchirma kuchaytiruv"
+   }
+  ],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 45,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 46,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 47,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 48,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 49,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 50,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 51,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 52,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 53,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 54,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 55,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 56,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 57,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 58,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 59,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 60,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 61,
+  "ozgarmagan": false,
+  "taklif": "",
+  "ozgarishlar": [
+   {
+    "oldin": "shu koʻp sonli yoʻlkalar",
+    "keyin": "shu koʻpdan-koʻp yoʻlkalar",
+    "tur": "kalka",
+    "sabab": "«koʻp sonli» — rasmiy uslubdagi kalka, kundalik ohangiga yot"
+   }
+  ],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 62,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 63,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 64,
+  "ozgarmagan": false,
+  "taklif": "",
+  "ozgarishlar": [
+   {
+    "oldin": "ruhini shunchalik choʻktiradi",
+    "keyin": "ruhini juda choʻktiradi",
+    "tur": "kalka",
+    "sabab": "davomi yoʻq «shunchalik» gapni chala qoldiradi"
+   }
+  ],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 65,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 66,
+  "ozgarmagan": false,
+  "taklif": "",
+  "ozgarishlar": [
+   {
+    "oldin": "goʻyo oʻzi *bilib",
+    "keyin": "oʻzi *bilib",
+    "tur": "takror",
+    "sabab": "«nazarimda», «goʻyo», «-dek» — bir maʼno uch marta"
+   }
+  ],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 67,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ }
+]

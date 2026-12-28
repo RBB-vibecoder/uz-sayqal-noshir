@@ -2,3 +2,11 @@ Sayqal
 Copyright 2026 Sayqal mualliflari
 
 Apache License 2.0 asosida tarqatiladi (LICENSE fayliga qarang).
+
+Istisno: namuna/sariq-gulqogoz/ papkasidagi oʻzbekcha tarjima va undan yigʻilgan
+docs/namuna-hisobot.html dagi tarjima matni Apache License 2.0 ga kirmaydi.
+Shartlar: namuna/sariq-gulqogoz/README.md, «Huquq» boʻlimi.
+
+sayqal/malumot/tarjima_izi.tsv dagi sanoqlar quyidagi korpusdan hisoblangan:
+Uzbek Language Corpus (Digitaluz), Oʻzbekiston Respublikasi Raqamli texnologiyalar vazirligi, ODC-BY 1.0
+https://huggingface.co/datasets/Digitaluz/uzbek-language-corpus

@@ -14,6 +14,7 @@ from pathlib import Path
 
 from .bank import gaplar, sozlar
 from .tekshiruv import EDI
+from .yollar import ILDIZ
 
 UZUN_GAP = 35
 OLMOSHLAR = {"u", "uning", "unga", "uni", "undan", "unda", "ular", "ularning", "ularga", "ularni", "oʻzining", "oʻzini"}
@@ -39,7 +40,7 @@ KORPUS_KORSATKICHLARI = [
 ]
 # O'zbek nasri me'yori bilan solishtirsa bo'ladigan (hajmga bog'liq bo'lmagan) ko'rsatkichlar.
 MEYORLI = {"gap_uzunligi", "olmosh", "kalka", "tarjima_izi", "galiz"}
-MEYOR_FAYLI = Path(__file__).resolve().parent.parent / "korpus" / "meyorlar.json"
+MEYOR_FAYLI = ILDIZ / "korpus" / "meyorlar.json"
 
 
 KICHIK_GAP = re.compile(r"(?<=[.!?…])\s+")

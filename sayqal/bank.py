@@ -22,8 +22,9 @@ from collections import Counter
 from pathlib import Path
 
 from .kirish import imlo_belgilarini_tekisla
+from .yollar import ILDIZ
 
-STANDART_BANK = Path(__file__).resolve().parent.parent / "bank" / "namunalar.jsonl"
+STANDART_BANK = ILDIZ / "bank" / "namunalar.jsonl"
 SOZ = re.compile(r"[\wʻʼ-]+")
 GAP_CHEGARASI = re.compile(r"(?<=[.!?…»”])\s+(?=[«“\"—A-ZOGSCʻ0-9])")
 
