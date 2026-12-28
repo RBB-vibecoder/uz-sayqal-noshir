@@ -2,7 +2,7 @@
 
 An open-source final-pass editor for Uzbek literary translations. *Sayqal* means "polish".
 
-[Oʻzbekcha README](README.md) (complete documentation) · [Sample report](docs/namuna-hisobot.html) · Apache-2.0
+[Oʻzbekcha README](README.md) (complete documentation) · [Online checker](https://rbb-vibecoder.github.io/uz-sayqal-noshir/) · [Sample report](https://rbb-vibecoder.github.io/uz-sayqal-noshir/namuna-hisobot.html) · Apache-2.0
 
 ## The problem
 
@@ -14,7 +14,9 @@ Sayqal has Claude propose edits, and checks the proposals with code. An editor m
 
 ## Try it in a minute
 
-Python 3.10 or newer. No API key, corpus or other packages needed.
+**In your browser, nothing to install:** [open the checker](https://rbb-vibecoder.github.io/uz-sayqal-noshir/) and paste Uzbek text or drop in a Word file.
+
+On your computer: Python 3.10 or newer. No API key, corpus or other packages needed.
 
 ```sh
 git clone https://github.com/RBB-vibecoder/uz-sayqal-noshir.git
@@ -28,7 +30,7 @@ python sayqal.py oyna --och                                  # the same check in
 - `oyna` ("window") writes a single HTML file for editors who don't use a terminal. It opens Word files,
   works offline, and the text never leaves the browser.
 
-To see what the full pipeline produces, download [docs/namuna-hisobot.html](docs/namuna-hisobot.html) and open it:
+To see what the full pipeline produces, open the [sample report](https://rbb-vibecoder.github.io/uz-sayqal-noshir/namuna-hisobot.html):
 26 proposed edits to a complete Uzbek translation of Charlotte Perkins Gilman's *The Yellow Wallpaper*.
 
 ## How the full pipeline works

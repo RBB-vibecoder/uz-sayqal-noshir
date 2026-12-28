@@ -1,7 +1,7 @@
 # Namuna: «Sariq gulqogʻoz»
 
 Sharlotta Perkins Gilmanning hikoyasi (*The Yellow Wallpaper*, 1892), toʻliq: 267 abzats.
-Tayyor hisobot: [docs/namuna-hisobot.html](../../docs/namuna-hisobot.html) — yuklab olib, brauzerda oching.
+[Tayyor hisobotni brauzerda oching](https://rbb-vibecoder.github.io/uz-sayqal-noshir/namuna-hisobot.html).
 
 | Fayl | Nima |
 |---|---|

@@ -6,7 +6,9 @@
 
 ## Bir daqiqada sinab koʻring
 
-Python 3.10 yoki yangisi kifoya: API kalit ham, korpus ham, boshqa kutubxona ham kerak emas.
+**Brauzerda, oʻrnatishsiz:** [tarjima tekshirgichi](https://rbb-vibecoder.github.io/uz-sayqal-noshir/) · [namuna hisobot](https://rbb-vibecoder.github.io/uz-sayqal-noshir/namuna-hisobot.html)
+
+Kompyuteringizda ishlatish uchun Python 3.10 yoki yangisi kifoya: API kalit ham, korpus ham, boshqa kutubxona ham kerak emas.
 
 ```powershell
 git clone https://github.com/RBB-vibecoder/uz-sayqal-noshir.git
@@ -19,8 +21,8 @@ python sayqal.py oyna --och                                  # xuddi shu tekshir
   zanjirlarini topadi. `.txt` oʻqiydi, `.docx` uchun: `pip install python-docx`.
 - **`oyna`** — muharrir uchun bitta HTML fayl. Word faylini ochadi, internetsiz ishlaydi, matn brauzerdan chiqmaydi.
   Uni terminal ishlatmaydigan hamkasbingizga yuborishingiz mumkin.
-- **[Namuna hisobot](docs/namuna-hisobot.html)** — «Sariq gulqogʻoz» hikoyasining toʻliq tarjimasiga Sayqal bergan
-  26 ta taklif. Faylni yuklab olib, brauzerda oching. Qanday yigʻilgani: [namuna/sariq-gulqogoz](namuna/sariq-gulqogoz/README.md).
+- **[Namuna hisobot](https://rbb-vibecoder.github.io/uz-sayqal-noshir/namuna-hisobot.html)** — «Sariq gulqogʻoz» hikoyasining toʻliq tarjimasiga Sayqal bergan
+  26 ta taklif. Qanday yigʻilgani: [namuna/sariq-gulqogoz](namuna/sariq-gulqogoz/README.md).
 
 Topilma hukm emas: belgilangan ibora oʻz oʻrnida toʻgʻri boʻlishi mumkin.
 
