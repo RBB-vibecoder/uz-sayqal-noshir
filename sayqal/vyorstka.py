@@ -15,7 +15,9 @@ import json
 import re
 from pathlib import Path
 
-from .kirish import OG_APOSTROF, hammasini_yukla, oqi_json
+from uz_imlo import apostrof
+
+from .kirish import hammasini_yukla, oqi_json
 
 # tayyorla ʻ ʼ ga keltiradi (kirish.py); vyorstkada kitob ‘ ’ bilan terilgan.
 KITOB_BELGILARI = str.maketrans({"ʻ": "‘", "ʼ": "’"})
@@ -23,9 +25,7 @@ KITOB_BELGILARI = str.maketrans({"ʻ": "‘", "ʼ": "’"})
 
 def _meyorlashtir(matn: str) -> str:
     """Solishtirish uchun: apostrof shakllari va bo'shliqlar farqini yo'qotadi."""
-    matn = OG_APOSTROF.sub("\\1ʻ", matn)
-    matn = re.sub(r"(?<=\w)['`’](?=\w)", "ʼ", matn)
-    return re.sub(r"\s+", " ", matn).strip()
+    return re.sub(r"\s+", " ", apostrof(matn)).strip()
 
 
 def vyorstkaga(ish: Path, toliq: Path, chiqish: Path, tartib: Path | None = None,

@@ -11,6 +11,12 @@
 !/sayqal.py
 !/sayqal/
 !/tests/
+!/uz_imlo/
+!/pyproject.toml
+!/README.en.md
+!/SINOV.md
+!/namuna/
+!/docs/
 !/qoidalar/
 !/.claude/
 /.claude/*

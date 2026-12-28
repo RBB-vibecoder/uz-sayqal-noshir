@@ -2,6 +2,27 @@
 
 > Open-source final-pass editor for Uzbek literary translations: Claude rewrites each paragraph,
 > Uzbek prose corpora gate every suggestion, and the editor accepts or rejects changes in an HTML/Word report.
+> **[English README](README.en.md)**
+
+## Bir daqiqada sinab koʻring
+
+Python 3.10 yoki yangisi kifoya: API kalit ham, korpus ham, boshqa kutubxona ham kerak emas.
+
+```powershell
+git clone https://github.com/RBB-vibecoder/uz-sayqal-noshir.git
+cd uz-sayqal-noshir
+python sayqal.py tekshir namuna/sariq-gulqogoz/tarjima.txt   # matndagi tarjima izi, kalka, imlo
+python sayqal.py oyna --och                                  # xuddi shu tekshiruv brauzerda
+```
+
+- **`tekshir`** — tarjima izlari («nima deb oʻylaysiz», «bularning bari»), kalkalar, notoʻgʻri apostroflar, uzun gaplar va «-ning»
+  zanjirlarini topadi. `.txt` oʻqiydi, `.docx` uchun: `pip install python-docx`.
+- **`oyna`** — muharrir uchun bitta HTML fayl. Word faylini ochadi, internetsiz ishlaydi, matn brauzerdan chiqmaydi.
+  Uni terminal ishlatmaydigan hamkasbingizga yuborishingiz mumkin.
+- **[Namuna hisobot](docs/namuna-hisobot.html)** — «Sariq gulqogʻoz» hikoyasining toʻliq tarjimasiga Sayqal bergan
+  26 ta taklif. Faylni yuklab olib, brauzerda oching. Qanday yigʻilgani: [namuna/sariq-gulqogoz](namuna/sariq-gulqogoz/README.md).
+
+Topilma hukm emas: belgilangan ibora oʻz oʻrnida toʻgʻri boʻlishi mumkin.
 
 **Oʻrni:** tahrir zanjiridan keyin, vyorstkaga ketishdan oldin. **Vazifasi:** zanjirdan chiqqan oxirgi oʻzbekcha matnni oʻzbek kitobxoni uchun ravon, tushunarli va xatosiz qilish (standart daraja — `sayqal`). **Rakurs (2026-11-26):** sayqal **oʻzbek tilida, asliyatsiz** qilinadi (asliyat bilan solishtirish — tahrir zanjirining ishi, u bajarib boʻlingan); Sayqal matnga oʻzbek adibi oʻz kitobini oxirgi marta oʻqib chiqayotgandek qaraydi. Mezon — **oʻzbek yozuvchilarining asl asarlari korpusi** (tarjimalar emas): oʻzbek adibi shu fikrni qanday yozgan boʻlardi.
 
@@ -21,7 +42,8 @@ Yengil / oʻrta / kuchli darajalar (xom tarjima uchun) avvalgidek asliyat bilan 
 4. qayta yozish    A) python sayqal.py api ish/<kitob>             (Claude API, kalit kerak)
                    B) Claude Code'da (har bo'lak): "sayqal agenti bilan ish/<kitob> NNN bo'lagini qayta yoz"
 5. hisobot         python sayqal.py hisobot ish/<kitob>  → hisobot.html   (yoki word)
-6. muharrir        hisobot.html da Qabul / Tahrir / Rad → «Qarorlarni saqlash» → qarorlar.json
+6. muharrir        hisobot.html da Qabul / Tahrir / Rad → «Yakuniy matn» (tayyor matn yuklanadi)
+                   yoki «Qarorlarni saqlash» → qarorlar.json (7-bosqich: jurnal va bank uchun)
 7. birlashtir      python sayqal.py birlashtir ish/<kitob> qarorlar.json
                    → yakuniy-tarjima.txt, jurnal/<kitob>.jsonl; qarorlar namunalar bankiga qaytadi
 8. vyorstkaga      python sayqal.py vyorstkaga ish/<kitob> <Kitob_toliq.txt> [--qarorlar qarorlar.json]
@@ -46,6 +68,8 @@ Avtomatik koʻrsatkichlar nuqsonning yoʻqligini oʻlchaydi; matn «ravon va jon
 .venv\Scripts\python sayqal.py ab-tayyorla ish\kitob-a ish\kitob-b   # 30 juftlik, tomonlari aralash
 .venv\Scripts\python sayqal.py ab-hisobla ish\ab\kitob-a-vs-kitob-b   # hakam.json yoki to'ldirilgan docx
 ```
+
+Bir nechta papka berilsa, jami natija va uning tasodif boʻlish ehtimoli ham chiqadi. Sinovni qanday oʻtkazish: [SINOV.md](SINOV.md).
 
 Hakam — muharrir (`juftlar.docx`, oxirgi ustunga 1 / 2 / =) yoki alohida agent (`hakam-korsatma.md` → `hakam.json`); qaysi variant qaysi ishdan — faqat `kalit.json` da. Kod: [sayqal/ab.py](sayqal/ab.py).
 
@@ -243,9 +267,33 @@ Tarjima izi qoidalari ([sayqal/korpus_ishora.py](sayqal/korpus_ishora.py)) shund
 
 Koʻr solishtirish (30 juftlik, tomonlari aralash), toʻliq — korpus bilan: **muharrir 16 : 14** (tengsiz), agent-hakam 12 : 9 (9 teng); agent va muharrir 13/30 da bir xil tanladi. Toʻliq — ishorasiz, agent-hakam: 9 : 10 (11 teng). Yaʼni, abzats darajasida oʻquvchi farqni kam sezadi, toʻliq rejimning yutugʻi kitob darajasida (leytmotiv, tiklar, ovoz) va tarjima izida. Qayta yozish qancha koʻp boʻlsa, yangi gʻaliz birikma ham shuncha koʻp kiradi; hisobotdagi ogohlantirishlar shu sababli chiqadi. Muharrir tanlovlari `ab-hisobla --bankga` bilan bankka qaytadi.
 
-Muharrir ikkala toʻplamni toʻldirgach (60 juftlik): toʻliq **33 : 27**. Agent-hakamning muharrir bilan mosligi 26/60; `nashriyot-qoidalari.md` dagi «Muharrir didi» boʻlimi (koʻr baholardan chiqqan 5 qoida) hakam koʻrsatmasiga qoʻshilgach — **32/60** (hakam oʻzi tanlagan joylarda 65 % → 71 %, «teng» 20 → 15). Agent-hakam saralash uchun yaraydi, yakuniy baho muharrirniki.
+Muharrir ikkala toʻplamni toʻldirgach (60 juftlik): toʻliq **33 : 27** (farq ishonchli emas: teng variantlarda ham 52 % hollarda shunday natija chiqadi). Agent-hakamning muharrir bilan mosligi 26/60; `nashriyot-qoidalari.md` dagi «Muharrir didi» boʻlimi (koʻr baholardan chiqqan 5 qoida) hakam koʻrsatmasiga qoʻshilgach — **32/60** (hakam oʻzi tanlagan joylarda 65 % → 71 %, «teng» 20 → 15). Agent-hakam saralash uchun yaraydi, yakuniy baho muharrirniki.
 
-## Oʻrnatish (faqat API dvigateli uchun)
+## Kutubxona sifatida: `uz_imlo`
+
+Apostroflarni tekislash va kirilldan lotinga oʻgirish — alohida, hech narsaga bogʻliq boʻlmagan modul:
+
+```python
+from uz_imlo import apostrof, kirill_lotin
+
+apostrof("O'zbekiston ma'nosi")   # 'Oʻzbekiston maʼnosi'
+kirill_lotin("Ўзбекистон")        # 'Oʻzbekiston'
+```
+
+Terminalda: `python -m uz_imlo --lotin < kirill.txt > lotin.txt`. Oʻgirish lugʻatsiz ishlaydi, baʼzi istisnolarni
+bilmaydi («объект» → «obʼyekt», imlo boʻyicha «obyekt»).
+
+## Oʻrnatish
+
+`tekshir`, `oyna`, `tayyorla`, `hisobot` va `birlashtir` oʻrnatishsiz ishlaydi. pip orqali (keyin buyruqlar `sayqal …` deb chaqiriladi):
+
+```powershell
+pip install "sayqal @ git+https://github.com/RBB-vibecoder/uz-sayqal-noshir.git"
+pip install "sayqal[hammasi] @ git+https://github.com/RBB-vibecoder/uz-sayqal-noshir.git"   # API, Word va korpus bilan
+```
+
+pip bilan oʻrnatilganda `ish/`, `bank/`, `korpus/` joriy papkada yaratiladi; boshqa joy uchun `SAYQAL_PAPKA` muhit
+oʻzgaruvchisini bering. Repo nusxasidan ishlash va API dvigateli:
 
 ```powershell
 python -m venv .venv
@@ -258,7 +306,7 @@ Model: `claude-opus-5-5`. Koʻrsatma keshlanadi. Model xavfsizlik sababli rad et
 
 ## Repoga nima kirmaydi
 
-Repoda faqat kod, nashriyot qoidalari (`qoidalar/`) va Claude Code agentlari (`.claude/agents/`) bor. Kitob matnlari va tarjimalar, namunalar banki (`bank/`), ish papkalari (`ish/`), jurnallar (`jurnal/`) va korpuslar (`korpus/`) mualliflik huquqi va litsenziya sababli kirmaydi, ularni oʻzingiz tayyorlaysiz:
+Repoda kod, nashriyot qoidalari (`qoidalar/`), Claude Code agentlari (`.claude/agents/`) va bitta namuna (`namuna/`) bor. Boshqa kitob matnlari va tarjimalar, namunalar banki (`bank/`), ish papkalari (`ish/`), jurnallar (`jurnal/`) va korpuslar (`korpus/`) mualliflik huquqi va litsenziya sababli kirmaydi, ularni oʻzingiz tayyorlaysiz:
 
 - **Matn:** `asliyat.txt` + `tarjima.txt` (yuqoridagi «Kirish fayllari»).
 - **Oʻzbek korpusi:** Digitaluz Uzbek Language Corpus (ODC-BY) parquet fayllari → `$env:SAYQAL_OZBEK_MANBA` yoki `ozbek-korpus-qur --manba`.
@@ -274,4 +322,4 @@ yangilar uchun [`good first issue`](https://github.com/RBB-vibecoder/uz-sayqal-n
 
 ## Litsenziya
 
-[Apache License 2.0](LICENSE).
+[Apache License 2.0](LICENSE). Namunadagi oʻzbekcha tarjima bundan mustasno: [shartlari](namuna/sariq-gulqogoz/README.md).

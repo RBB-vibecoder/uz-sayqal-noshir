@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sayqal — tarjima tekshirgichi</title>
+<style>
+  :root { color-scheme: light dark;
+    --fon:#f6f7f8; --varaq:#fff; --siyoh:#1c2126; --kul:#59626b; --chiziq:#d9dde1; --urgu:#17506b; --urgu-siyoh:#fff;
+    --iz:#b4540a; --iz-fon:#fdebd9; --kalka:#7a3fa0; --kalka-fon:#f1e6f8; --imlo:#b3261e; --imlo-fon:#fce4e2;
+    --gap:#2b6a99; --gap-fon:#e6f0f8; --edi:#5c6470; --edi-fon:#e9ebee; }
+  @media (prefers-color-scheme: dark) { :root {
+    --fon:#15181b; --varaq:#1e2226; --siyoh:#e6e9ec; --kul:#a3acb5; --chiziq:#343a40; --urgu:#8cc4e0; --urgu-siyoh:#10212b;
+    --iz:#f2ab70; --iz-fon:#46301e; --kalka:#d2a6ec; --kalka-fon:#3a2a45; --imlo:#f5a39c; --imlo-fon:#4a2523;
+    --gap:#93c3e6; --gap-fon:#223445; --edi:#b9c0c8; --edi-fon:#33383e; } }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--fon); color:var(--siyoh); font:16px/1.5 system-ui, "Segoe UI", sans-serif; }
+  [hidden] { display:none !important; }
+  .ichi { max-width:1160px; margin:0 auto; padding:0 24px; }
+  header { padding:28px 0 20px; }
+  h1 { font-size:26px; line-height:1.2; margin:0 0 6px; letter-spacing:-.01em; }
+  header p { margin:0; color:var(--kul); max-width:65ch; }
+  button, .tugma { font:inherit; font-size:15px; min-height:40px; padding:8px 14px; border:1px solid var(--chiziq); border-radius:6px;
+    background:var(--varaq); color:var(--siyoh); cursor:pointer; display:inline-flex; align-items:center; }
+  button:hover, .tugma:hover { border-color:var(--kul); }
+  button.asosiy { background:var(--urgu); border-color:var(--urgu); color:var(--urgu-siyoh); font-weight:600; }
+  :focus-visible { outline:3px solid var(--gap); outline-offset:2px; }
+  .qator { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+  textarea { width:100%; min-height:46vh; padding:20px; border:1px solid var(--chiziq); border-radius:8px; resize:vertical;
+    background:var(--varaq); color:var(--siyoh); font:18px/1.65 Georgia, "Times New Roman", serif; }
+  textarea.ustida { border-color:var(--urgu); border-style:dashed; }
+  label.maydon { display:block; font-weight:600; margin-bottom:8px; }
+  #kirish .qator { margin:14px 0 40px; }
+  #fayl { position:absolute; opacity:0; width:1px; height:1px; }
+  #fayl:focus-visible + .tugma { outline:3px solid var(--gap); outline-offset:2px; }
+  .xabar { color:var(--imlo); margin:10px 0 0; } .xabar:empty { display:none; }
+  #natija { display:grid; grid-template-columns:minmax(0,1fr) 320px; gap:28px; align-items:start; padding-bottom:48px; }
+  #matn { background:var(--varaq); border:1px solid var(--chiziq); border-radius:8px; padding:28px 32px 28px 56px;
+    font:18px/1.75 Georgia, "Times New Roman", serif; overflow-wrap:anywhere; }
+  #matn p { margin:0 0 14px; position:relative; }
+  #matn p::before { content:attr(data-raqam); position:absolute; left:-44px; width:32px; text-align:right; top:.3em;
+    font:12px/1.75 system-ui, sans-serif; color:var(--kul); font-variant-numeric:tabular-nums; }
+  .belgi { border-radius:3px; cursor:pointer; padding:1px 0; }
+  .t-iz { background:var(--iz-fon); box-shadow:inset 0 -2px var(--iz); }
+  .t-kalka { background:var(--kalka-fon); box-shadow:inset 0 -2px var(--kalka); }
+  .t-imlo { background:var(--imlo-fon); box-shadow:inset 0 -2px var(--imlo); }
+  .t-gap, .t-ning { background:var(--gap-fon); }
+  .t-edi { background:var(--edi-fon); box-shadow:inset 0 -2px var(--edi); }
+  .belgi.tanlangan { outline:2px solid var(--urgu); outline-offset:1px; }
+  aside { position:sticky; top:16px; }
+  .hajm { color:var(--kul); font-size:14px; margin:0 0 10px; }
+  .turlar { list-style:none; margin:16px 0; padding:0; border-top:1px solid var(--chiziq); }
+  .turlar label { display:grid; grid-template-columns:20px minmax(0,1fr) auto; gap:4px 10px; padding:10px 0; border-bottom:1px solid var(--chiziq); cursor:pointer; }
+  .turlar input { width:18px; height:18px; margin:3px 0 0; accent-color:var(--urgu); }
+  .turlar b { font-weight:600; } .turlar b span { border-radius:3px; padding:0 4px; margin-left:-4px; }
+  .turlar small { grid-column:2 / -1; color:var(--kul); font-size:13.5px; line-height:1.4; }
+  .turlar .son { font-variant-numeric:tabular-nums; font-weight:600; }
+  .turlar .nol { opacity:.6; }
+  #izoh { min-height:92px; padding:12px 14px; background:var(--varaq); border:1px solid var(--chiziq); border-radius:8px; font-size:15px; margin-bottom:16px; }
+  #izoh q { quotes:"«" "»"; font-family:Georgia, serif; }
+  #izoh p { margin:4px 0 0; color:var(--kul); }
+  .eslatma { color:var(--kul); font-size:14px; line-height:1.45; margin-top:16px; }
+  @media (max-width:860px) { .ichi { padding:0 16px; } #natija { grid-template-columns:minmax(0,1fr); } aside { position:static; }
+    #natija { padding-bottom:150px; } #izoh { position:fixed; left:12px; right:12px; bottom:12px; margin:0; min-height:0; max-height:40vh; overflow:auto; box-shadow:0 4px 16px rgb(0 0 0 / .22); z-index:2; }
+    #matn { padding:18px 16px 18px 40px; font-size:17px; } #matn p::before { left:-36px; width:28px; } }
+</style>
+</head>
+<body>
+<div class="ichi">
+  <header>
+    <h1>Tarjima tekshirgichi</h1>
+    <p>Oʻzbekcha matndagi tarjima izlari, kalkalar va notoʻgʻri belgilarni koʻrsatadi. Matn kompyuteringizdan chiqmaydi.</p>
+  </header>
+
+  <main>
+    <section id="kirish">
+      <label class="maydon" for="xom">Matnni shu yerga qoʻying yoki faylni tashlang</label>
+      <textarea id="xom" spellcheck="false"></textarea>
+      <p class="xabar" id="xabar" role="alert"></p>
+      <div class="qator">
+        <button class="asosiy" id="tekshir">Tekshirish</button>
+        <input type="file" id="fayl" accept=".txt,.docx"><label class="tugma" for="fayl">Fayl tanlash (.docx, .txt)</label>
+        <button id="misol">Misol matn</button>
+      </div>
+    </section>
+
+    <section id="natija" hidden aria-label="Natija">
+      <article id="matn"></article>
+      <aside>
+        <p class="hajm" id="hajm"></p>
+        <div id="izoh" aria-live="polite"></div>
+        <div class="qator">
+          <button class="asosiy" id="tuzat">Belgilarni toʻgʻrilash</button>
+          <button id="yukla">Matnni yuklab olish</button>
+          <button id="orqaga">Matnga qaytish</button>
+        </div>
+        <ul class="turlar" id="turlar"></ul>
+        <p class="eslatma">Belgilangan joy hali xato degani emas: qarorni muharrir qiladi.</p>
+      </aside>
+    </section>
+  </main>
+</div>
+
+<script id="qoidalar" type="application/json">__QOIDALAR__</script>
+<script>
+"use strict";
+const Q = JSON.parse(document.getElementById("qoidalar").textContent);
+const A = Object.fromEntries(Object.entries(Q.andozalar).map(([nom, andoza]) => [nom, new RegExp(andoza, "gu")]));
+const KIRILL = /[А-Яа-яЁёЎўҚқҒғҲҳ]+/gu;
+const APOSTROFLI_SOZ = /[\p{L}\p{N}_ʻʼ'`‘’\-]+/gu;
+const SINF = { "tarjima izi": "iz", "kalka": "kalka", "imlo": "imlo", "uzun gap": "gap", "ning zanjiri": "ning", "edi": "edi" };
+const MISOL = "Eshik ochilib, xonaga notanish odam kirib keldi. «Nima deb o'ylaysiz, u bizni taniydimi?» — so'radi Anvar.\n\n" +
+  "Bularning bari uning mas'uliyati hisoblanadi, lekin hech kim bu haqda gapirmasdi.";
+
+// --- qoidalar: sayqal/tekshirgich.py bilan bir xil ishlaydi (tests/test_oyna.py) ---
+const topilganlar = (andoza, matn) => [...matn.matchAll(andoza)];
+const kichik = matn => Array.from(matn, harf => harf.toLowerCase().length === harf.length ? harf.toLowerCase() : harf).join("");
+const apostrof = matn => matn.replace(A.og, "$1ʻ").replace(A.tutuq, "ʼ");
+
+function lotin(matn) {
+  return matn.replace(KIRILL, soz => {
+    const harflar = Array.from(soz.toLowerCase());
+    const natija = harflar.map((harf, joy) => {
+      const oldingi = joy ? harflar[joy - 1] : "";
+      if (harf === "е") return !oldingi || Q.unlilar.includes(oldingi) || "ъь".includes(oldingi) ? "ye" : "e";
+      if (harf === "ц") return oldingi && Q.unlilar.includes(oldingi) ? "ts" : "s";
+      return harf in Q.harflar ? Q.harflar[harf] : harf;
+    }).join("");
+    if (soz.length > 1 && soz === soz.toUpperCase()) return natija.toUpperCase();
+    return soz[0] !== soz[0].toLowerCase() && natija ? natija[0].toUpperCase() + natija.slice(1) : natija;
+  });
+}
+
+function abzatslar(matn) {
+  matn = matn.replace(/\r\n?/g, "\n");
+  return matn.split(/\n\s*\n/.test(matn.trim()) ? /\n\s*\n/ : /\n/).map(abzats => abzats.replace(/\s+/g, " ").trim()).filter(Boolean);
+}
+
+function abzatsTekshir(abzats, raqam) {
+  const natija = [], toza = apostrof(abzats), matn = kichik(toza);
+  const qosh = (joy, oxiri, tur, izoh) => natija.push({ abzats: raqam, joy, uzunlik: oxiri - joy, tur, parcha: abzats.slice(joy, oxiri), izoh });
+  for (const topildi of topilganlar(APOSTROFLI_SOZ, abzats)) {
+    const oxiri = topildi.index + topildi[0].length, togri = toza.slice(topildi.index, oxiri);
+    if (togri !== topildi[0]) qosh(topildi.index, oxiri, "imlo", `toʻgʻrisi: ${togri}`);
+  }
+  for (const topildi of topilganlar(A.iz, matn))
+    qosh(topildi.index, topildi.index + topildi[0].length, "tarjima izi",
+      `tarjimalarda ${Q.izlar[topildi[0].replace(/\s+/g, " ")].toFixed(1).replace(".", ",")} barobar koʻp`);
+  for (const topildi of topilganlar(A.kalka, matn))
+    qosh(topildi.index, topildi.index + topildi[0].length, "kalka", Q.turlar["kalka"]);
+  for (const gap of topilganlar(A.gap, matn)) {
+    const bosh = gap.index + gap[0].length - gap[0].trimStart().length, oxiri = gap.index + gap[0].length;
+    const soni = topilganlar(A.soz, gap[0]).length, ning = topilganlar(A.ning, gap[0]).length;
+    if (soni > Q.chegaralar.uzunGap) qosh(bosh, oxiri, "uzun gap", `${soni} soʻz`);
+    if (ning >= Q.chegaralar.ning) qosh(bosh, oxiri, "ning zanjiri", `${ning} ta «-ning»`);
+  }
+  const edilar = topilganlar(A.edi, matn);
+  if (edilar.length > Q.chegaralar.edi)
+    for (const topildi of edilar) qosh(topildi.index, topildi.index + topildi[0].length, "edi", `abzatsda ${edilar.length} ta`);
+  return natija.sort((bir, ikki) => bir.joy - ikki.joy || bir.uzunlik - ikki.uzunlik);
+}
+
+function tekshir(matn) {
+  const kirill = matn.search(KIRILL) >= 0;
+  const royxat = abzatslar(kirill ? lotin(matn) : matn);
+  const topilmalar = royxat.flatMap((abzats, joy) => abzatsTekshir(abzats, joy + 1));
+  const sanoq = Object.fromEntries(Object.keys(Q.turlar).map(tur => [tur, topilmalar.filter(topilma => topilma.tur === tur).length]));
+  return { sozlar: royxat.reduce((jami, abzats) => jami + topilganlar(A.soz, abzats).length, 0), abzatslar: royxat, kirill, sanoq, topilmalar };
+}
+
+// --- Word fayli: zip ichidan word/document.xml ---
+async function docxMatn(bufer) {
+  const korinish = new DataView(bufer), son2 = joy => korinish.getUint16(joy, true), son4 = joy => korinish.getUint32(joy, true);
+  let oxiri = bufer.byteLength - 22;
+  while (oxiri >= 0 && son4(oxiri) !== 0x06054b50) oxiri--;
+  if (oxiri < 0) throw new Error("zip emas");
+  for (let joy = son4(oxiri + 16), qoldi = son2(oxiri + 10); qoldi > 0; qoldi--) {
+    const nom = new TextDecoder().decode(new Uint8Array(bufer, joy + 46, son2(joy + 28)));
+    if (nom === "word/document.xml") {
+      const sarlavha = son4(joy + 42), boshi = sarlavha + 30 + son2(sarlavha + 26) + son2(sarlavha + 28);
+      let oqim = new Blob([new Uint8Array(bufer, boshi, son4(joy + 20))]).stream();
+      if (son2(joy + 10) === 8) oqim = oqim.pipeThrough(new DecompressionStream("deflate-raw"));
+      const xml = new DOMParser().parseFromString(await new Response(oqim).text(), "application/xml");
+      return [...xml.getElementsByTagName("w:p")].map(abzats => [...abzats.getElementsByTagName("*")]
+        .map(el => el.nodeName === "w:t" ? el.textContent : ["w:tab", "w:br"].includes(el.nodeName) ? " " : "").join("")).join("\n\n");
+    }
+    joy += 46 + son2(joy + 28) + son2(joy + 30) + son2(joy + 32);
+  }
+  throw new Error("document.xml yoʻq");
+}
+
+// --- koʻrinish ---
+const el = id => document.getElementById(id);
+const yopiq = new Set();
+let natija = null, faylNomi = "matn";
+
+function abzatsChiz(abzats, topilmalar) {
+  const p = document.createElement("p"), faol = topilmalar.filter(topilma => !yopiq.has(topilma.tur));
+  const chegaralar = [...new Set([0, abzats.length, ...faol.flatMap(topilma => [topilma.joy, topilma.joy + topilma.uzunlik])])].sort((bir, ikki) => bir - ikki);
+  for (let k = 0; k + 1 < chegaralar.length; k++) {
+    const [boshi, oxiri] = [chegaralar[k], chegaralar[k + 1]], qism = abzats.slice(boshi, oxiri);
+    const ustida = faol.filter(topilma => topilma.joy <= boshi && topilma.joy + topilma.uzunlik >= oxiri).sort((bir, ikki) => bir.uzunlik - ikki.uzunlik);
+    if (!ustida.length) { p.append(qism); continue; }
+    const belgi = document.createElement("span");
+    belgi.className = "belgi t-" + SINF[ustida[0].tur];
+    belgi.textContent = qism;
+    belgi.title = ustida.map(topilma => `${topilma.tur}: ${topilma.izoh}`).join("\n");
+    belgi.tabIndex = 0;
+    belgi.setAttribute("role", "button");
+    belgi.onclick = () => tanla(belgi, ustida);
+    belgi.onkeydown = hodisa => { if (hodisa.key === "Enter" || hodisa.key === " ") { hodisa.preventDefault(); tanla(belgi, ustida); } };
+    p.append(belgi);
+  }
+  return p;
+}
+
+function tanla(belgi, ustida) {
+  document.querySelectorAll(".belgi.tanlangan").forEach(eski => eski.classList.remove("tanlangan"));
+  belgi.classList.add("tanlangan");
+  el("izoh").replaceChildren(...ustida.map(topilma => {
+    const quti = document.createElement("div"), nom = document.createElement("b"), parcha = document.createElement("q"), izoh = document.createElement("p");
+    nom.textContent = topilma.tur + " ";
+    parcha.textContent = topilma.parcha.length > 80 ? topilma.parcha.slice(0, 77) + "…" : topilma.parcha;
+    izoh.textContent = topilma.izoh;
+    quti.append(nom, parcha, izoh);
+    return quti;
+  }));
+}
+
+function chiz() {
+  const boyicha = new Map();
+  for (const topilma of natija.topilmalar) boyicha.set(topilma.abzats, [...(boyicha.get(topilma.abzats) || []), topilma]);
+  el("matn").replaceChildren(...natija.abzatslar.map((abzats, joy) => {
+    const p = abzatsChiz(abzats, boyicha.get(joy + 1) || []);
+    p.dataset.raqam = joy + 1;
+    return p;
+  }));
+  const jami = natija.topilmalar.length;
+  el("izoh").textContent = jami ? "Belgilangan joyni bosing — izohi shu yerda chiqadi." : "Hech narsa topilmadi.";
+  el("hajm").textContent = `${natija.abzatslar.length} abzats, ${natija.sozlar.toLocaleString("ru-RU")} soʻz` + (natija.kirill ? ". Kirilldan lotinga oʻgirildi." : "");
+  el("tuzat").hidden = !natija.sanoq["imlo"];
+}
+
+function turlarChiz() {
+  el("turlar").replaceChildren(...Object.entries(Q.turlar).map(([tur, tavsif]) => {
+    const li = document.createElement("li"), label = document.createElement("label"), quti = document.createElement("input");
+    const nom = document.createElement("b"), rang = document.createElement("span"), son = document.createElement("span"), izoh = document.createElement("small");
+    quti.type = "checkbox"; quti.checked = !yopiq.has(tur);
+    quti.onchange = () => { quti.checked ? yopiq.delete(tur) : yopiq.add(tur); chiz(); };
+    rang.textContent = tur; rang.className = "t-" + SINF[tur]; nom.append(rang);
+    son.className = "son"; son.textContent = natija.sanoq[tur];
+    izoh.textContent = tavsif;
+    label.className = natija.sanoq[tur] ? "" : "nol";
+    label.append(quti, nom, son, izoh); li.append(label);
+    return li;
+  }));
+}
+
+function ochish(matn) {
+  if (!matn.trim()) { el("xabar").textContent = "Avval matn kiriting yoki fayl tanlang."; el("xom").focus(); return; }
+  el("xabar").textContent = "";
+  natija = tekshir(matn);
+  turlarChiz(); chiz();
+  el("kirish").hidden = true; el("natija").hidden = false;
+  scrollTo(0, 0);
+}
+
+async function faylOch(fayl) {
+  if (!fayl) return;
+  faylNomi = fayl.name.replace(/\.[^.]+$/, "");
+  try {
+    const matn = /\.docx$/i.test(fayl.name) ? await docxMatn(await fayl.arrayBuffer()) : await fayl.text();
+    el("xom").value = matn.replace(/^\uFEFF/, "");
+    ochish(el("xom").value);
+  } catch {
+    el("xabar").textContent = `«${fayl.name}» ochilmadi. Uni .docx yoki .txt (UTF-8) qilib saqlab, qayta urinib koʻring.`;
+  }
+}
+
+el("tekshir").onclick = () => ochish(el("xom").value);
+el("misol").onclick = () => { el("xom").value = MISOL; faylNomi = "misol"; ochish(MISOL); };
+el("fayl").onchange = hodisa => { faylOch(hodisa.target.files[0]); hodisa.target.value = ""; };
+el("orqaga").onclick = () => { el("kirish").hidden = false; el("natija").hidden = true; el("xom").focus(); };
+el("tuzat").onclick = () => { el("xom").value = apostrof(natija.abzatslar.join("\n\n")); ochish(el("xom").value); };
+el("yukla").onclick = () => {
+  const havola = document.createElement("a");
+  havola.href = URL.createObjectURL(new Blob([natija.abzatslar.join("\n\n") + "\n"], { type: "text/plain;charset=utf-8" }));
+  havola.download = faylNomi + "-sayqal.txt";
+  havola.click();
+};
+for (const tur of ["dragover", "dragleave", "drop"]) document.addEventListener(tur, hodisa => {
+  hodisa.preventDefault();
+  el("xom").classList.toggle("ustida", tur === "dragover");
+  if (tur === "drop") faylOch(hodisa.dataTransfer.files[0]);
+});
+</script>
+</body>
+</html>

@@ -5,8 +5,9 @@ from datetime import datetime
 from pathlib import Path
 
 from .kirish import hammasini_yukla, oqi_json
+from .yollar import ILDIZ
 
-JURNAL_PAPKA = Path(__file__).resolve().parent.parent / "jurnal"
+JURNAL_PAPKA = ILDIZ / "jurnal"
 
 
 def birlashtir(ish: Path, qarorlar_yoli: Path) -> None:

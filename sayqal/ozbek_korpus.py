@@ -25,8 +25,8 @@ from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 from .korpus import STANDART_INDEKS as JAHON_INDEKS, kirill_lotin
+from .yollar import ILDIZ
 
-ILDIZ = Path(__file__).resolve().parent.parent
 STANDART_MANBA = Path(os.environ.get("SAYQAL_OZBEK_MANBA") or ILDIZ / "korpus" / "manba" / "digitaluz")
 ADABIY_PAPKA = ILDIZ / "korpus" / "adabiy"
 NGRAMM_BAZA = ILDIZ / "korpus" / "ngramm.duckdb"

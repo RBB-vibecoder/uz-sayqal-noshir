@@ -23,45 +23,12 @@ import time
 from dataclasses import dataclass, field
 from pathlib import Path
 
-STANDART_INDEKS = Path(__file__).resolve().parent.parent / "korpus" / "jahon_adabiyoti.sqlite"
+from uz_imlo import kirill_lotin
+
+from .yollar import ILDIZ
+
+STANDART_INDEKS = ILDIZ / "korpus" / "jahon_adabiyoti.sqlite"
 STANDART_KORPUS = Path(os.environ.get("SAYQAL_JAHON_MANBA") or STANDART_INDEKS.parent / "manba" / "jahon_adabiyoti")
-
-# --- kirill → lotin ----------------------------------------------------------
-# Jahon_adabiyoti/skript/parallel.py dagi lotin() qoidalari asosida, so'z bo'yicha ishlaydi.
-
-UNLILAR = set("аеёиоуэюяў")
-HARFLAR = {
-    "а": "a", "б": "b", "в": "v", "г": "g", "д": "d", "ж": "j", "з": "z", "и": "i", "й": "y",
-    "к": "k", "л": "l", "м": "m", "н": "n", "о": "o", "п": "p", "р": "r", "с": "s", "т": "t",
-    "у": "u", "ф": "f", "х": "x", "ч": "ch", "ш": "sh", "щ": "sh", "ъ": "ʼ", "ы": "i", "ь": "",
-    "э": "e", "ю": "yu", "я": "ya", "ё": "yo", "ў": "oʻ", "қ": "q", "ғ": "gʻ", "ҳ": "h",
-}
-KIRILL_SOZ = re.compile(r"[А-Яа-яЁёЎўҚқҒғҲҳ]+")
-
-
-def _soz_lotin(moslik: re.Match) -> str:
-    soz = moslik.group(0)
-    kichik = soz.lower()
-    qismlar = []
-    for joy, harf in enumerate(kichik):
-        oldingi = kichik[joy - 1] if joy else ""
-        if harf == "е":
-            qismlar.append("ye" if (not oldingi or oldingi in UNLILAR or oldingi in "ъь") else "e")
-        elif harf == "ц":
-            qismlar.append("ts" if oldingi in UNLILAR else "s")
-        else:
-            qismlar.append(HARFLAR.get(harf, harf))
-    natija = "".join(qismlar)
-    if len(soz) > 1 and soz.isupper():
-        return natija.upper()
-    if soz[0].isupper() and natija:
-        return natija[0].upper() + natija[1:]
-    return natija
-
-
-def kirill_lotin(matn: str) -> str:
-    return KIRILL_SOZ.sub(_soz_lotin, matn)
-
 
 def apostroflarni_tekisla(matn: str) -> str:
     """Lotin sonlardagi o'/g' va tutuqni nashriyot belgilariga keltiradi (ʼ ga tegmaydi)."""

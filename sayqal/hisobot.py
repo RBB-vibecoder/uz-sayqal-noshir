@@ -119,8 +119,10 @@ def hisobot_yarat(ish: Path, korpus: bool = True, korpus_yoli: Path | None = Non
         "kitob": sozlamalar["kitob"],
         "uslub": USLUBLAR[sozlamalar["uslub"]]["nomi"],
         "daraja": sozlamalar["daraja"],
+        "asliyatsiz": bool(sozlamalar.get("asliyatsiz")),
         "jami": len(bandlar),
         "kutilgan": kutilgan,
+        "matnlar": [[band["id"], band["tarjima"]] for band in bandlar],
         "kartalar": kartalar,
     }
     js_malumot = json.dumps(malumot, ensure_ascii=False).replace("</", "<\\/")
@@ -159,10 +161,11 @@ SHABLON = r"""<!doctype html>
   .meta { color:var(--kul); font-size:13px; }
   .hisob { display:flex; gap:12px; font-size:13px; }
   .hisob b { font-variant-numeric: tabular-nums; }
-  .filtr button, .amallar button, #saqla { font:inherit; font-size:13px; border:1px solid var(--chiziq);
+  .filtr button, .amallar button, #saqla, #yakuniy { font:inherit; font-size:13px; border:1px solid var(--chiziq);
            background:#fff; border-radius:6px; padding:5px 10px; cursor:pointer; }
   .filtr button.faol { background:var(--siyoh); color:#fff; border-color:var(--siyoh); }
-  #saqla { background:var(--kok); color:#fff; border-color:var(--kok); margin-left:auto; }
+  .olish { margin-left:auto; display:flex; gap:8px; }
+  #saqla { background:var(--kok); color:#fff; border-color:var(--kok); }
   main { max-width:1100px; margin:0 auto; padding:24px; }
   .karta { background:#fff; border:1px solid var(--chiziq); border-radius:10px; margin-bottom:18px; overflow:hidden; }
   .karta.qabul { border-left:4px solid var(--yashil); }
@@ -209,19 +212,25 @@ SHABLON = r"""<!doctype html>
   <span class="meta" id="meta"></span>
   <div class="hisob" id="hisob"></div>
   <div class="filtr" id="filtr">
-    <button data-f="hammasi" class="faol">Hammasi</button>
+    <button data-f="taklif">Taklif bor</button>
+    <button data-f="hammasi">Hammasi</button>
     <button data-f="ogoh">Ogohlantirishli</button>
     <button data-f="qolgan">Qaror qilinmagan</button>
   </div>
-  <button id="saqla">Qarorlarni saqlash</button>
+  <div class="olish"><button id="yakuniy" title="Qabul va Tahrir qarorlari qoʻllangan toʻliq matn. Qaror qilinmagan abzatsda tarjima qoladi.">Yakuniy matn</button>
+  <button id="saqla">Qarorlarni saqlash</button></div>
 </header>
 <main id="royxat"></main>
 <script>
 const M = __MALUMOT__;
 const KALIT = "sayqal-qarorlar-" + M.kitob;
 const qarorlar = JSON.parse(localStorage.getItem(KALIT) || "{}");
-let filtr = "hammasi";
-const SODIQLIK = { toliq: "Asliyatga to'liq sodiq", qisman: "Qisman sodiq", shubhali: "Shubhali" };
+// Ochilganda faqat taklif bor abzatslar ko'rinadi: qaror o'shalarga kerak.
+let filtr = M.kartalar.some(kr => !kr.ozgarmagan) ? "taklif" : "hammasi";
+// Asliyatsiz rejimda model asl matnni ko'rmagan: u faqat tarjimaning ma'nosi saqlanganini baholaydi.
+const SODIQLIK = M.asliyatsiz
+  ? { toliq: "Maʼno saqlangan", qisman: "Maʼno qisman saqlangan", shubhali: "Shubhali" }
+  : { toliq: "Asliyatga toʻliq sodiq", qisman: "Qisman sodiq", shubhali: "Shubhali" };
 const HTML_BELGI = { "&": "&amp;", "<": "&lt;", ">": "&gt;" };
 
 document.getElementById("sarlavha").textContent = M.kitob;
@@ -303,7 +312,8 @@ function chiz() {
   const joy = document.getElementById("royxat");
   joy.innerHTML = "";
   const royxat = M.kartalar.filter(kr =>
-    filtr === "hammasi" || (filtr === "ogoh" && kr.ogoh.length) || (filtr === "qolgan" && !qarorlar[kr.id]));
+    filtr === "hammasi" || (filtr === "ogoh" && kr.ogoh.length) || (filtr === "taklif" && !kr.ozgarmagan) ||
+    (filtr === "qolgan" && !kr.ozgarmagan && !qarorlar[kr.id]));
   if (!royxat.length) joy.innerHTML = `<p class="bosh-xabar">Bu filtr bo'yicha abzats yo'q.</p>`;
   royxat.forEach(kr => joy.appendChild(karta(kr)));
   hisobla();
@@ -313,14 +323,30 @@ document.querySelectorAll("#filtr button").forEach(tugma => tugma.onclick = () =
   document.querySelectorAll("#filtr button").forEach(t => t.classList.remove("faol"));
   tugma.classList.add("faol"); filtr = tugma.dataset.f; chiz();
 });
+document.querySelector(`#filtr [data-f=${filtr}]`).classList.add("faol");
 
-document.getElementById("saqla").onclick = () => {
-  const fayl = new Blob([JSON.stringify(qarorlar, null, 2)], { type: "application/json" });
+function yuklat(matn, tur, nom) {
   const havola = document.createElement("a");
-  havola.href = URL.createObjectURL(fayl);
-  havola.download = "qarorlar.json";
+  havola.href = URL.createObjectURL(new Blob([matn], { type: tur }));
+  havola.download = nom;
   havola.click();
-};
+}
+
+document.getElementById("saqla").onclick = () =>
+  yuklat(JSON.stringify(qarorlar, null, 2), "application/json", "qarorlar.json");
+
+// `birlashtir` buyrug'i bilan bir xil qoida: qabul → taklif, tahrir → muharrir matni, boshqasi → tarjima.
+function yakuniyMatn() {
+  const takliflar = new Map(M.kartalar.map(kr => [kr.id, kr.taklif]));
+  return M.matnlar.map(([id, tarjima]) => {
+    const qr = qarorlar[id];
+    if (qr && qr.qaror === "tahrir") return qr.matn;
+    return (qr && qr.qaror === "qabul" && takliflar.get(id)) || tarjima;
+  }).join("\n\n") + "\n";
+}
+
+document.getElementById("yakuniy").onclick = () =>
+  yuklat(yakuniyMatn(), "text/plain;charset=utf-8", M.kitob + "-yakuniy.txt");
 
 chiz();
 </script>

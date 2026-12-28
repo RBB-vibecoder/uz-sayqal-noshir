@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sayqal — tarjima tekshirgichi</title>
+<style>
+  :root { color-scheme: light dark;
+    --fon:#f6f7f8; --varaq:#fff; --siyoh:#1c2126; --kul:#59626b; --chiziq:#d9dde1; --urgu:#17506b; --urgu-siyoh:#fff;
+    --iz:#b4540a; --iz-fon:#fdebd9; --kalka:#7a3fa0; --kalka-fon:#f1e6f8; --imlo:#b3261e; --imlo-fon:#fce4e2;
+    --gap:#2b6a99; --gap-fon:#e6f0f8; --edi:#5c6470; --edi-fon:#e9ebee; }
+  @media (prefers-color-scheme: dark) { :root {
+    --fon:#15181b; --varaq:#1e2226; --siyoh:#e6e9ec; --kul:#a3acb5; --chiziq:#343a40; --urgu:#8cc4e0; --urgu-siyoh:#10212b;
+    --iz:#f2ab70; --iz-fon:#46301e; --kalka:#d2a6ec; --kalka-fon:#3a2a45; --imlo:#f5a39c; --imlo-fon:#4a2523;
+    --gap:#93c3e6; --gap-fon:#223445; --edi:#b9c0c8; --edi-fon:#33383e; } }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--fon); color:var(--siyoh); font:16px/1.5 system-ui, "Segoe UI", sans-serif; }
+  [hidden] { display:none !important; }
+  .ichi { max-width:1160px; margin:0 auto; padding:0 24px; }
+  header { padding:28px 0 20px; }
+  h1 { font-size:26px; line-height:1.2; margin:0 0 6px; letter-spacing:-.01em; }
+  header p { margin:0; color:var(--kul); max-width:65ch; }
+  button, .tugma { font:inherit; font-size:15px; min-height:40px; padding:8px 14px; border:1px solid var(--chiziq); border-radius:6px;
+    background:var(--varaq); color:var(--siyoh); cursor:pointer; display:inline-flex; align-items:center; }
+  button:hover, .tugma:hover { border-color:var(--kul); }
+  button.asosiy { background:var(--urgu); border-color:var(--urgu); color:var(--urgu-siyoh); font-weight:600; }
+  :focus-visible { outline:3px solid var(--gap); outline-offset:2px; }
+  .qator { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+  textarea { width:100%; min-height:46vh; padding:20px; border:1px solid var(--chiziq); border-radius:8px; resize:vertical;
+    background:var(--varaq); color:var(--siyoh); font:18px/1.65 Georgia, "Times New Roman", serif; }
+  textarea.ustida { border-color:var(--urgu); border-style:dashed; }
+  label.maydon { display:block; font-weight:600; margin-bottom:8px; }
+  #kirish .qator { margin:14px 0 40px; }
+  #fayl { position:absolute; opacity:0; width:1px; height:1px; }
+  #fayl:focus-visible + .tugma { outline:3px solid var(--gap); outline-offset:2px; }
+  .xabar { color:var(--imlo); margin:10px 0 0; } .xabar:empty { display:none; }
+  #natija { display:grid; grid-template-columns:minmax(0,1fr) 320px; gap:28px; align-items:start; padding-bottom:48px; }
+  #matn { background:var(--varaq); border:1px solid var(--chiziq); border-radius:8px; padding:28px 32px 28px 56px;
+    font:18px/1.75 Georgia, "Times New Roman", serif; overflow-wrap:anywhere; }
+  #matn p { margin:0 0 14px; position:relative; }
+  #matn p::before { content:attr(data-raqam); position:absolute; left:-44px; width:32px; text-align:right; top:.3em;
+    font:12px/1.75 system-ui, sans-serif; color:var(--kul); font-variant-numeric:tabular-nums; }
+  .belgi { border-radius:3px; cursor:pointer; padding:1px 0; }
+  .t-iz { background:var(--iz-fon); box-shadow:inset 0 -2px var(--iz); }
+  .t-kalka { background:var(--kalka-fon); box-shadow:inset 0 -2px var(--kalka); }
+  .t-imlo { background:var(--imlo-fon); box-shadow:inset 0 -2px var(--imlo); }
+  .t-gap, .t-ning { background:var(--gap-fon); }
+  .t-edi { background:var(--edi-fon); box-shadow:inset 0 -2px var(--edi); }
+  .belgi.tanlangan { outline:2px solid var(--urgu); outline-offset:1px; }
+  aside { position:sticky; top:16px; }
+  .hajm { color:var(--kul); font-size:14px; margin:0 0 10px; }
+  .turlar { list-style:none; margin:16px 0; padding:0; border-top:1px solid var(--chiziq); }
+  .turlar label { display:grid; grid-template-columns:20px minmax(0,1fr) auto; gap:4px 10px; padding:10px 0; border-bottom:1px solid var(--chiziq); cursor:pointer; }
+  .turlar input { width:18px; height:18px; margin:3px 0 0; accent-color:var(--urgu); }
+  .turlar b { font-weight:600; } .turlar b span { border-radius:3px; padding:0 4px; margin-left:-4px; }
+  .turlar small { grid-column:2 / -1; color:var(--kul); font-size:13.5px; line-height:1.4; }
+  .turlar .son { font-variant-numeric:tabular-nums; font-weight:600; }
+  .turlar .nol { opacity:.6; }
+  #izoh { min-height:92px; padding:12px 14px; background:var(--varaq); border:1px solid var(--chiziq); border-radius:8px; font-size:15px; margin-bottom:16px; }
+  #izoh q { quotes:"«" "»"; font-family:Georgia, serif; }
+  #izoh p { margin:4px 0 0; color:var(--kul); }
+  .eslatma { color:var(--kul); font-size:14px; line-height:1.45; margin-top:16px; }
+  @media (max-width:860px) { .ichi { padding:0 16px; } #natija { grid-template-columns:minmax(0,1fr); } aside { position:static; }
+    #natija { padding-bottom:150px; } #izoh { position:fixed; left:12px; right:12px; bottom:12px; margin:0; min-height:0; max-height:40vh; overflow:auto; box-shadow:0 4px 16px rgb(0 0 0 / .22); z-index:2; }
+    #matn { padding:18px 16px 18px 40px; font-size:17px; } #matn p::before { left:-36px; width:28px; } }
+</style>
+</head>
+<body>
+<div class="ichi">
+  <header>
+    <h1>Tarjima tekshirgichi</h1>
+    <p>Oʻzbekcha matndagi tarjima izlari, kalkalar va notoʻgʻri belgilarni koʻrsatadi. Matn kompyuteringizdan chiqmaydi.</p>
+  </header>
+
+  <main>
+    <section id="kirish">
+      <label class="maydon" for="xom">Matnni shu yerga qoʻying yoki faylni tashlang</label>
+      <textarea id="xom" spellcheck="false"></textarea>
+      <p class="xabar" id="xabar" role="alert"></p>
+      <div class="qator">
+        <button class="asosiy" id="tekshir">Tekshirish</button>
+        <input type="file" id="fayl" accept=".txt,.docx"><label class="tugma" for="fayl">Fayl tanlash (.docx, .txt)</label>
+        <button id="misol">Misol matn</button>
+      </div>
+    </section>
+
+    <section id="natija" hidden aria-label="Natija">
+      <article id="matn"></article>
+      <aside>
+        <p class="hajm" id="hajm"></p>
+        <div id="izoh" aria-live="polite"></div>
+        <div class="qator">
+          <button class="asosiy" id="tuzat">Belgilarni toʻgʻrilash</button>
+          <button id="yukla">Matnni yuklab olish</button>
+          <button id="orqaga">Matnga qaytish</button>
+        </div>
+        <ul class="turlar" id="turlar"></ul>
+        <p class="eslatma">Belgilangan joy hali xato degani emas: qarorni muharrir qiladi.</p>
+      </aside>
+    </section>
+  </main>
+</div>
+
+<script id="qoidalar" type="application/json">{"izlar": {"ayni shu bois": 22.6, "ortiqroq darajada": 10.5, "ziyod darajada": 9.3, "ketgandi va": 9.0, "sevardi va": 8.4, "bularning bari juda": 7.6, "shunday deya u": 7.4, "ishlardi va": 7.1, "narsa deb javob": 7.0, "mana shu barcha": 6.9, "turishadi va": 6.9, "emasdi va": 6.7, "seskanib tushdi va": 6.7, "bular barchasi": 6.2, "gap boshladim men": 6.1, "tilga olish mumkin": 6.1, "va boz ustiga": 6.1, "va bularning bari": 6.1, "bir yo ikki": 6.0, "bu barcha": 5.8, "va shu boisdan": 5.7, "va shu bois": 5.6, "men unga dedim": 5.5, "mumkin boʻlgan narsani": 5.5, "takrorladim men": 5.5, "qay bir darajada": 5.4, "javob berdim unga": 5.2, "toʻliq holda": 5.2, "takrorlardi u": 4.8, "bir chaqaga qimmat": 4.7, "u uncha": 4.7, "va boz": 4.7, "barcha bu": 4.6, "endilikda men": 4.6, "kelardi va": 4.6, "olishga tayyor edi": 4.6, "oʻtirardi va": 4.6, "sizga aytishim": 4.6, "ularning ikkovi": 4.6, "boʻlmogʻim kerak": 4.5, "yoki loaqal": 4.5, "u kulib yubordi": 4.4, "biroq agar": 4.3, "haqidagi fikrdan": 4.3, "lekin endilikda": 4.3, "mumkin ediki": 4.2, "shu barcha": 4.2, "bilan dedi u": 4.1, "deb hisoblanadigan": 4.1, "qatʼiyat bilan dedi": 4.1, "qolgandi va": 4.1, "shunday deb oʻylaysanmi": 4.1, "yoki toʻgʻrirogʻi": 4.1, "yotardi va": 4.1, "bilganimda edi": 4.0, "nima uchun siz": 4.0, "keyin esa u": 3.9, "va xususan": 3.9, "xotirjamlik bilan dedi": 3.9, "bilmaydi va": 3.8, "boʻlgandi va": 3.8, "boʻlishi mumkin deb": 3.8, "kinoya bilan dedi": 3.8, "xulosaga kelish mumkin": 3.8, "yangradi va": 3.8, "yildan keyin esa": 3.8, "aytishi mumkin edi": 3.7, "biz ikkovimiz": 3.7, "bogʻliq boʻlsa kerak": 3.7, "deb atagan edi": 3.7, "hayron qoladigan darajada": 3.7, "kirib bordi va": 3.7, "meni tashlab ketma": 3.7, "shu bois men": 3.7, "voz kechdi va": 3.7, "berdim unga": 3.6, "bularning baridan": 3.6, "edi va uning": 3.6, "eʼtiroz bildirdi u": 3.6, "qolardi va": 3.6, "yana biron narsa": 3.6, "yozgan edi u": 3.6, "avvaliga men": 3.5, "bu kulgili": 3.5, "davom etdim men": 3.5, "taqillatdi va": 3.5, "tushunmadi va": 3.5, "atagan edi": 3.4, "bildirdi u": 3.4, "bildirdim men": 3.4, "borardi va": 3.4, "egildi va": 3.4, "eʼtiroz bildirdim men": 3.4, "u jilmaydi": 3.4, "uchun yetarli darajada": 3.4, "bois men": 3.3, "bois ular": 3.3, "boʻlganimda edi": 3.3, "bu juda oddiy": 3.3, "bularning barini": 3.3, "eshigi ochildi va": 3.3, "his etish mumkin": 3.3, "javob berdi u": 3.3, "javob berdim men": 3.3, "ketardi va": 3.3, "mumkin boʻlgan yagona": 3.3, "va garchi": 3.3, "va mabodo": 3.3, "yuradi va": 3.3, "berdim men": 3.2, "his etmoqda edi": 3.2, "shunday deb u": 3.2, "turardi va": 3.2, "ularning barini": 3.2, "uylandi va": 3.2, "aslida esa u": 3.1, "avvaliga u": 3.1, "berishadi va": 3.1, "bilan shuhrat qozongan": 3.1, "bularning bari": 3.1, "deya shivirladi u": 3.1, "endilikda esa": 3.1, "haqida soʻz boradi": 3.1, "mumkin deb": 3.1, "siz bilan tanishganimdan": 3.1, "taʼriflash mumkin": 3.1, "yotadi va": 3.1, "bilmasdi va": 3.0, "bor-yoʻgʻi bir necha": 3.0, "bu nimani": 3.0, "bular bari": 3.0, "ikki yoki uch": 3.0, "ishim emas": 3.0, "ishtirok etgan edi": 3.0, "ketishadi va": 3.0, "kulib yubordi va": 3.0, "lekin bularning bari": 3.0, "mening ishim emas": 3.0, "nima deb oʻylaysan": 3.0, "oʻyladim men": 3.0, "tan oldi u": 3.0, "unga nima boʻlgan": 3.0, "uning ishonchi komil": 3.0, "xohlar edim": 3.0, "yurardi va": 3.0, "boshladim men": 2.9, "bu butunlay": 2.9, "bu uncha": 2.9, "bu unchalik": 2.9, "bunday deb oʻylamayman": 2.9, "deb hisoblanardi": 2.9, "deb soʻradim men": 2.9, "dedim men va": 2.9, "edi va shu": 2.9, "haqidagi fikr": 2.9, "his qilmoqda edi": 2.9, "ikkinchidan esa": 2.9, "men bunga ishonmayman": 2.9, "mumkin emas deb": 2.9, "olishadi va": 2.9, "qolmoqda edi": 2.9, "qoʻshimcha qildi u": 2.9, "soladi va": 2.9, "takrorladi u": 2.9, "u jimib": 2.9, "va aksincha": 2.9, "yana bir nechta": 2.9, "yana shu narsa": 2.9, "yaxshi maʼlum edi": 2.9, "alam bilan dedi": 2.8, "berishim mumkin edi": 2.8, "bilan tanilgan": 2.8, "bilan tanishganimdan": 2.8, "bir joyda turib": 2.8, "bois biz": 2.8, "bois u": 2.8, "emasman va": 2.8, "erishgan edi": 2.8, "ikki yoki": 2.8, "men barcha": 2.8, "mingʻirladi u": 2.8, "nima uchun u": 2.8, "shu bois ular": 2.8, "topishim mumkin": 2.8, "u shivirlab": 2.8, "u unchalik": 2.8, "u yelkasini": 2.8, "yoki uch": 2.8, "biz ikkalamiz": 2.7, "deb boshladi u": 2.7, "emas deb": 2.7, "haqida nima deb": 2.7, "menga ishonavering": 2.7, "nima deb oʻylaysiz": 2.7, "nima kerak ekan": 2.7, "nima uchun sen": 2.7, "shu bois biz": 2.7, "shu bois bu": 2.7, "tez orada u": 2.7, "titrab ketdi va": 2.7, "ularning birontasi": 2.7, "va haddan": 2.7, "va mana": 2.7, "va mana shu": 2.7, "va oʻsha zahoti": 2.7, "yana shuni ham": 2.7, "yoki uchta": 2.7, "yuksak mahorat bilan": 2.7, "anglamagan holda": 2.6, "berdi u": 2.6, "boʻkirdi u": 2.6, "boʻlardi va": 2.6, "boʻlmoqda edi": 2.6, "bu bilan nima": 2.6, "davom etdi u": 2.6, "deb atayman": 2.6, "deb oʻyladim men": 2.6, "deb takrorladi u": 2.6, "deyishadi ular": 2.6, "endi esa u": 2.6, "endilikda u": 2.6, "istagan edim": 2.6, "jilmaydi va": 2.6, "koʻrishimiz mumkin": 2.6, "miyamga bir fikr": 2.6, "nazar soldi va": 2.6, "oladi va": 2.6, "omadi bor ekan": 2.6, "oʻylardim men": 2.6, "qoʻshib qoʻydi u": 2.6, "quladi va": 2.6, "rostladi va": 2.6, "sening barcha": 2.6, "siz barcha": 2.6, "sizga murojaat": 2.6, "surildi va": 2.6, "tomondan esa": 2.6, "u shu darajada": 2.6, "u xuddi shunday": 2.6, "ularning barcha": 2.6, "ularning ikkovi ham": 2.6, "vafot etdi va": 2.6, "yetarli darajada": 2.6, "bilan gaplashib olishim": 2.5, "bilanmi yoki": 2.5, "bizning barcha": 2.5, "bu bor-yoʻgʻi": 2.5, "bu tushunarli": 2.5, "bu yerdagi barcha": 2.5, "dedi u shivirlab": 2.5, "koʻrganingda edi": 2.5, "olganimda edi": 2.5, "ovozi eshitildi va": 2.5, "shivirladi u": 2.5, "sizlarga nima kerak": 2.5}, "andozalar": {"iz": "(?<![\\p{L}\\p{N}_ʻʼ\\-])(?:hayron\\s+qoladigan\\s+darajada|siz\\s+bilan\\s+tanishganimdan|bilan\\s+gaplashib\\s+olishim|shunday\\s+deb\\s+oʻylaysanmi|bilan\\s+shuhrat\\s+qozongan|bunday\\s+deb\\s+oʻylamayman|mumkin\\s+boʻlgan\\s+narsani|uchun\\s+yetarli\\s+darajada|xotirjamlik\\s+bilan\\s+dedi|xulosaga\\s+kelish\\s+mumkin|eʼtiroz\\s+bildirdim\\s+men|men\\s+bunga\\s+ishonmayman|mumkin\\s+boʻlgan\\s+yagona|bilan\\s+tanishganimdan|bogʻliq\\s+boʻlsa\\s+kerak|bor-yoʻgʻi\\s+bir\\s+necha|lekin\\s+bularning\\s+bari|uning\\s+ishonchi\\s+komil|yuksak\\s+mahorat\\s+bilan|berishim\\s+mumkin\\s+edi|boʻlishi\\s+mumkin\\s+deb|bularning\\s+bari\\s+juda|qatʼiyat\\s+bilan\\s+dedi|sizlarga\\s+nima\\s+kerak|ularning\\s+ikkovi\\s+ham|aytishi\\s+mumkin\\s+edi|bir\\s+chaqaga\\s+qimmat|deb\\s+hisoblanadigan|eʼtiroz\\s+bildirdi\\s+u|haqida\\s+soʻz\\s+boradi|ishtirok\\s+etgan\\s+edi|koʻrishimiz\\s+mumkin|menga\\s+ishonavering|meni\\s+tashlab\\s+ketma|nima\\s+deb\\s+oʻylaysan|nima\\s+deb\\s+oʻylaysiz|olishga\\s+tayyor\\s+edi|ovozi\\s+eshitildi\\s+va|qoʻshimcha\\s+qildi\\s+u|seskanib\\s+tushdi\\s+va|tilga\\s+olish\\s+mumkin|ularning\\s+birontasi|bu\\s+yerdagi\\s+barcha|bularning\\s+baridan|deya\\s+shivirladi\\s+u|eshigi\\s+ochildi\\s+va|gap\\s+boshladim\\s+men|javob\\s+berdim\\s+unga|kinoya\\s+bilan\\s+dedi|mening\\s+ishim\\s+emas|ortiqroq\\s+darajada|taʼriflash\\s+mumkin|unga\\s+nima\\s+boʻlgan|va\\s+bularning\\s+bari|yaxshi\\s+maʼlum\\s+edi|yoki\\s+toʻgʻrirogʻi|anglamagan\\s+holda|boʻlmogʻim\\s+kerak|bularning\\s+barini|deb\\s+hisoblanardi|deb\\s+oʻyladim\\s+men|deb\\s+soʻradim\\s+men|deb\\s+takrorladi\\s+u|dedi\\s+u\\s+shivirlab|haqidagi\\s+fikrdan|his\\s+etish\\s+mumkin|his\\s+qilmoqda\\s+edi|javob\\s+berdim\\s+men|koʻrganingda\\s+edi|kulib\\s+yubordi\\s+va|miyamga\\s+bir\\s+fikr|qay\\s+bir\\s+darajada|qoʻshib\\s+qoʻydi\\s+u|yana\\s+biron\\s+narsa|yetarli\\s+darajada|yildan\\s+keyin\\s+esa|alam\\s+bilan\\s+dedi|bir\\s+joyda\\s+turib|boʻlganimda\\s+edi|davom\\s+etdim\\s+men|haqida\\s+nima\\s+deb|his\\s+etmoqda\\s+edi|ikkinchidan\\s+esa|lekin\\s+endilikda|mana\\s+shu\\s+barcha|mumkin\\s+emas\\s+deb|narsa\\s+deb\\s+javob|nima\\s+kerak\\s+ekan|takrorladim\\s+men|titrab\\s+ketdi\\s+va|topishim\\s+mumkin|u\\s+kulib\\s+yubordi|u\\s+xuddi\\s+shunday|ularning\\s+barcha|ularning\\s+barini|ularning\\s+ikkovi|va\\s+oʻsha\\s+zahoti|yana\\s+bir\\s+nechta|bilan\\s+tanilgan|bilganimda\\s+edi|bizning\\s+barcha|bular\\s+barchasi|bularning\\s+bari|deb\\s+atagan\\s+edi|deb\\s+boshladi\\s+u|deyishadi\\s+ular|kirib\\s+bordi\\s+va|men\\s+unga\\s+dedim|nazar\\s+soldi\\s+va|nima\\s+uchun\\s+sen|nima\\s+uchun\\s+siz|omadi\\s+bor\\s+ekan|shunday\\s+deya\\s+u|sizga\\s+aytishim|sizga\\s+murojaat|u\\s+shu\\s+darajada|va\\s+shu\\s+boisdan|yana\\s+shu\\s+narsa|yana\\s+shuni\\s+ham|ziyod\\s+darajada|ayni\\s+shu\\s+bois|bildirdim\\s+men|biz\\s+ikkalamiz|biz\\s+ikkovimiz|boshladim\\s+men|boʻlmoqda\\s+edi|bu\\s+bilan\\s+nima|bu\\s+bor-yoʻgʻi|bu\\s+juda\\s+oddiy|bu\\s+tushunarli|endilikda\\s+esa|endilikda\\s+men|haqidagi\\s+fikr|ikki\\s+yoki\\s+uch|javob\\s+berdi\\s+u|mingʻirladi\\s+u|olganimda\\s+edi|oʻylardim\\s+men|sening\\s+barcha|shu\\s+bois\\s+ular|shunday\\s+deb\\s+u|takrorlardi\\s+u|taqillatdi\\s+va|tushunmadi\\s+va|va\\s+boz\\s+ustiga|vafot\\s+etdi\\s+va|voz\\s+kechdi\\s+va|aslida\\s+esa\\s+u|avvaliga\\s+men|berishadi\\s+va|bilan\\s+dedi\\s+u|bilanmi\\s+yoki|boʻlgandi\\s+va|davom\\s+etdi\\s+u|dedim\\s+men\\s+va|edi\\s+va\\s+uning|erishgan\\s+edi|istagan\\s+edim|ketishadi\\s+va|mumkin\\s+ediki|nima\\s+uchun\\s+u|oʻtirardi\\s+va|oʻyladim\\s+men|qolmoqda\\s+edi|shivirladi\\s+u|shu\\s+bois\\s+biz|shu\\s+bois\\s+men|takrorladi\\s+u|tomondan\\s+esa|toʻliq\\s+holda|turishadi\\s+va|yozgan\\s+edi\\s+u|berdim\\s+unga|bilmasdi\\s+va|bilmaydi\\s+va|bir\\s+yo\\s+ikki|boʻlardi\\s+va|bu\\s+butunlay|bu\\s+unchalik|deb\\s+atayman|endilikda\\s+u|ishlardi\\s+va|jilmaydi\\s+va|ketgandi\\s+va|keyin\\s+esa\\s+u|olishadi\\s+va|qolgandi\\s+va|rostladi\\s+va|shu\\s+bois\\s+bu|tez\\s+orada\\s+u|u\\s+shivirlab|u\\s+yelkasini|va\\s+aksincha|va\\s+mana\\s+shu|va\\s+shu\\s+bois|xohlar\\s+edim|yangradi\\s+va|yoki\\s+loaqal|atagan\\s+edi|avvaliga\\s+u|berdim\\s+men|bildirdi\\s+u|biroq\\s+agar|borardi\\s+va|boʻkirdi\\s+u|bu\\s+kulgili|bular\\s+bari|edi\\s+va\\s+shu|emasman\\s+va|endi\\s+esa\\s+u|ishim\\s+emas|kelardi\\s+va|ketardi\\s+va|men\\s+barcha|mumkin\\s+deb|qolardi\\s+va|sevardi\\s+va|shu\\s+barcha|siz\\s+barcha|surildi\\s+va|tan\\s+oldi\\s+u|turardi\\s+va|u\\s+jilmaydi|u\\s+unchalik|uylandi\\s+va|va\\s+xususan|yoki\\s+uchta|yotardi\\s+va|yurardi\\s+va|barcha\\s+bu|bois\\s+ular|bu\\s+barcha|bu\\s+nimani|egildi\\s+va|emasdi\\s+va|ikki\\s+yoki|quladi\\s+va|soladi\\s+va|va\\s+garchi|va\\s+haddan|va\\s+mabodo|yotadi\\s+va|yuradi\\s+va|bois\\s+biz|bois\\s+men|bu\\s+uncha|emas\\s+deb|oladi\\s+va|yoki\\s+uch|berdi\\s+u|u\\s+jimib|u\\s+uncha|va\\s+mana|bois\\s+u|va\\s+boz)(?![\\p{L}\\p{N}_ʻʼ\\-])", "kalka": "(?<![\\p{L}\\p{N}_ʻʼ])(?:hisoblanadi|hisoblanardi|tomonidan|ega\\s+boʻl[\\p{L}\\p{N}_]*|taʼsir\\s+koʻrsat[\\p{L}\\p{N}_]*|yordam\\s+koʻrsat[\\p{L}\\p{N}_]*|olib\\s+bor(?:ildi|iladi|ilgan|ilmoqda)|qaysiki|shundayki|mazkur|faoliyat\\s+koʻrsat[\\p{L}\\p{N}_]*|oʻz\\s+aksini\\s+top[\\p{L}\\p{N}_]*|amalga\\s+oshir[\\p{L}\\p{N}_]*)(?![\\p{L}\\p{N}_ʻʼ])", "soz": "[\\p{L}\\p{N}_ʻʼ\\-]+", "gap": "[^.!?…]+[.!?…]*", "edi": "(?<![\\p{L}\\p{N}_ʻʼ])edi(?:m|ng|k|ngiz|lar)?(?![\\p{L}\\p{N}_ʻʼ])", "ning": "[\\p{L}\\p{N}_]+ning(?![\\p{L}\\p{N}_ʻʼ])", "og": "([oOgG])['`‘’ʼ](?![A-ZА-ЯЁЎҚҒҲ][a-zа-яёўқғҳ])", "tutuq": "(?<=[\\p{L}\\p{N}_])['`‘’](?=[\\p{L}\\p{N}_])"}, "chegaralar": {"uzunGap": 35, "edi": 2, "ning": 3}, "turlar": {"tarjima izi": "tarjimalarda oʻzbek nasridagidan ancha koʻp uchraydigan birikma", "kalka": "idoraviy yoki koʻchirma ibora", "imlo": "oʻ, gʻ yoki tutuq oʻrnida boshqa belgi", "uzun gap": "35 soʻzdan uzun gap", "ning zanjiri": "bitta gapda 3 va undan koʻp «-ning»", "edi": "abzatsda 2 tadan koʻp «edi»"}, "harflar": {"а": "a", "б": "b", "в": "v", "г": "g", "д": "d", "ж": "j", "з": "z", "и": "i", "й": "y", "к": "k", "л": "l", "м": "m", "н": "n", "о": "o", "п": "p", "р": "r", "с": "s", "т": "t", "у": "u", "ф": "f", "х": "x", "ч": "ch", "ш": "sh", "щ": "sh", "ъ": "ʼ", "ы": "i", "ь": "", "э": "e", "ю": "yu", "я": "ya", "ё": "yo", "ў": "oʻ", "қ": "q", "ғ": "gʻ", "ҳ": "h"}, "unlilar": "аеиоуэюяёў"}</script>
+<script>
+"use strict";
+const Q = JSON.parse(document.getElementById("qoidalar").textContent);
+const A = Object.fromEntries(Object.entries(Q.andozalar).map(([nom, andoza]) => [nom, new RegExp(andoza, "gu")]));
+const KIRILL = /[А-Яа-яЁёЎўҚқҒғҲҳ]+/gu;
+const APOSTROFLI_SOZ = /[\p{L}\p{N}_ʻʼ'`‘’\-]+/gu;
+const SINF = { "tarjima izi": "iz", "kalka": "kalka", "imlo": "imlo", "uzun gap": "gap", "ning zanjiri": "ning", "edi": "edi" };
+const MISOL = "Eshik ochilib, xonaga notanish odam kirib keldi. «Nima deb o'ylaysiz, u bizni taniydimi?» — so'radi Anvar.\n\n" +
+  "Bularning bari uning mas'uliyati hisoblanadi, lekin hech kim bu haqda gapirmasdi.";
+
+// --- qoidalar: sayqal/tekshirgich.py bilan bir xil ishlaydi (tests/test_oyna.py) ---
+const topilganlar = (andoza, matn) => [...matn.matchAll(andoza)];
+const kichik = matn => Array.from(matn, harf => harf.toLowerCase().length === harf.length ? harf.toLowerCase() : harf).join("");
+const apostrof = matn => matn.replace(A.og, "$1ʻ").replace(A.tutuq, "ʼ");
+
+function lotin(matn) {
+  return matn.replace(KIRILL, soz => {
+    const harflar = Array.from(soz.toLowerCase());
+    const natija = harflar.map((harf, joy) => {
+      const oldingi = joy ? harflar[joy - 1] : "";
+      if (harf === "е") return !oldingi || Q.unlilar.includes(oldingi) || "ъь".includes(oldingi) ? "ye" : "e";
+      if (harf === "ц") return oldingi && Q.unlilar.includes(oldingi) ? "ts" : "s";
+      return harf in Q.harflar ? Q.harflar[harf] : harf;
+    }).join("");
+    if (soz.length > 1 && soz === soz.toUpperCase()) return natija.toUpperCase();
+    return soz[0] !== soz[0].toLowerCase() && natija ? natija[0].toUpperCase() + natija.slice(1) : natija;
+  });
+}
+
+function abzatslar(matn) {
+  matn = matn.replace(/\r\n?/g, "\n");
+  return matn.split(/\n\s*\n/.test(matn.trim()) ? /\n\s*\n/ : /\n/).map(abzats => abzats.replace(/\s+/g, " ").trim()).filter(Boolean);
+}
+
+function abzatsTekshir(abzats, raqam) {
+  const natija = [], toza = apostrof(abzats), matn = kichik(toza);
+  const qosh = (joy, oxiri, tur, izoh) => natija.push({ abzats: raqam, joy, uzunlik: oxiri - joy, tur, parcha: abzats.slice(joy, oxiri), izoh });
+  for (const topildi of topilganlar(APOSTROFLI_SOZ, abzats)) {
+    const oxiri = topildi.index + topildi[0].length, togri = toza.slice(topildi.index, oxiri);
+    if (togri !== topildi[0]) qosh(topildi.index, oxiri, "imlo", `toʻgʻrisi: ${togri}`);
+  }
+  for (const topildi of topilganlar(A.iz, matn))
+    qosh(topildi.index, topildi.index + topildi[0].length, "tarjima izi",
+      `tarjimalarda ${Q.izlar[topildi[0].replace(/\s+/g, " ")].toFixed(1).replace(".", ",")} barobar koʻp`);
+  for (const topildi of topilganlar(A.kalka, matn))
+    qosh(topildi.index, topildi.index + topildi[0].length, "kalka", Q.turlar["kalka"]);
+  for (const gap of topilganlar(A.gap, matn)) {
+    const bosh = gap.index + gap[0].length - gap[0].trimStart().length, oxiri = gap.index + gap[0].length;
+    const soni = topilganlar(A.soz, gap[0]).length, ning = topilganlar(A.ning, gap[0]).length;
+    if (soni > Q.chegaralar.uzunGap) qosh(bosh, oxiri, "uzun gap", `${soni} soʻz`);
+    if (ning >= Q.chegaralar.ning) qosh(bosh, oxiri, "ning zanjiri", `${ning} ta «-ning»`);
+  }
+  const edilar = topilganlar(A.edi, matn);
+  if (edilar.length > Q.chegaralar.edi)
+    for (const topildi of edilar) qosh(topildi.index, topildi.index + topildi[0].length, "edi", `abzatsda ${edilar.length} ta`);
+  return natija.sort((bir, ikki) => bir.joy - ikki.joy || bir.uzunlik - ikki.uzunlik);
+}
+
+function tekshir(matn) {
+  const kirill = matn.search(KIRILL) >= 0;
+  const royxat = abzatslar(kirill ? lotin(matn) : matn);
+  const topilmalar = royxat.flatMap((abzats, joy) => abzatsTekshir(abzats, joy + 1));
+  const sanoq = Object.fromEntries(Object.keys(Q.turlar).map(tur => [tur, topilmalar.filter(topilma => topilma.tur === tur).length]));
+  return { sozlar: royxat.reduce((jami, abzats) => jami + topilganlar(A.soz, abzats).length, 0), abzatslar: royxat, kirill, sanoq, topilmalar };
+}
+
+// --- Word fayli: zip ichidan word/document.xml ---
+async function docxMatn(bufer) {
+  const korinish = new DataView(bufer), son2 = joy => korinish.getUint16(joy, true), son4 = joy => korinish.getUint32(joy, true);
+  let oxiri = bufer.byteLength - 22;
+  while (oxiri >= 0 && son4(oxiri) !== 0x06054b50) oxiri--;
+  if (oxiri < 0) throw new Error("zip emas");
+  for (let joy = son4(oxiri + 16), qoldi = son2(oxiri + 10); qoldi > 0; qoldi--) {
+    const nom = new TextDecoder().decode(new Uint8Array(bufer, joy + 46, son2(joy + 28)));
+    if (nom === "word/document.xml") {
+      const sarlavha = son4(joy + 42), boshi = sarlavha + 30 + son2(sarlavha + 26) + son2(sarlavha + 28);
+      let oqim = new Blob([new Uint8Array(bufer, boshi, son4(joy + 20))]).stream();
+      if (son2(joy + 10) === 8) oqim = oqim.pipeThrough(new DecompressionStream("deflate-raw"));
+      const xml = new DOMParser().parseFromString(await new Response(oqim).text(), "application/xml");
+      return [...xml.getElementsByTagName("w:p")].map(abzats => [...abzats.getElementsByTagName("*")]
+        .map(el => el.nodeName === "w:t" ? el.textContent : ["w:tab", "w:br"].includes(el.nodeName) ? " " : "").join("")).join("\n\n");
+    }
+    joy += 46 + son2(joy + 28) + son2(joy + 30) + son2(joy + 32);
+  }
+  throw new Error("document.xml yoʻq");
+}
+
+// --- koʻrinish ---
+const el = id => document.getElementById(id);
+const yopiq = new Set();
+let natija = null, faylNomi = "matn";
+
+function abzatsChiz(abzats, topilmalar) {
+  const p = document.createElement("p"), faol = topilmalar.filter(topilma => !yopiq.has(topilma.tur));
+  const chegaralar = [...new Set([0, abzats.length, ...faol.flatMap(topilma => [topilma.joy, topilma.joy + topilma.uzunlik])])].sort((bir, ikki) => bir - ikki);
+  for (let k = 0; k + 1 < chegaralar.length; k++) {
+    const [boshi, oxiri] = [chegaralar[k], chegaralar[k + 1]], qism = abzats.slice(boshi, oxiri);
+    const ustida = faol.filter(topilma => topilma.joy <= boshi && topilma.joy + topilma.uzunlik >= oxiri).sort((bir, ikki) => bir.uzunlik - ikki.uzunlik);
+    if (!ustida.length) { p.append(qism); continue; }
+    const belgi = document.createElement("span");
+    belgi.className = "belgi t-" + SINF[ustida[0].tur];
+    belgi.textContent = qism;
+    belgi.title = ustida.map(topilma => `${topilma.tur}: ${topilma.izoh}`).join("\n");
+    belgi.tabIndex = 0;
+    belgi.setAttribute("role", "button");
+    belgi.onclick = () => tanla(belgi, ustida);
+    belgi.onkeydown = hodisa => { if (hodisa.key === "Enter" || hodisa.key === " ") { hodisa.preventDefault(); tanla(belgi, ustida); } };
+    p.append(belgi);
+  }
+  return p;
+}
+
+function tanla(belgi, ustida) {
+  document.querySelectorAll(".belgi.tanlangan").forEach(eski => eski.classList.remove("tanlangan"));
+  belgi.classList.add("tanlangan");
+  el("izoh").replaceChildren(...ustida.map(topilma => {
+    const quti = document.createElement("div"), nom = document.createElement("b"), parcha = document.createElement("q"), izoh = document.createElement("p");
+    nom.textContent = topilma.tur + " ";
+    parcha.textContent = topilma.parcha.length > 80 ? topilma.parcha.slice(0, 77) + "…" : topilma.parcha;
+    izoh.textContent = topilma.izoh;
+    quti.append(nom, parcha, izoh);
+    return quti;
+  }));
+}
+
+function chiz() {
+  const boyicha = new Map();
+  for (const topilma of natija.topilmalar) boyicha.set(topilma.abzats, [...(boyicha.get(topilma.abzats) || []), topilma]);
+  el("matn").replaceChildren(...natija.abzatslar.map((abzats, joy) => {
+    const p = abzatsChiz(abzats, boyicha.get(joy + 1) || []);
+    p.dataset.raqam = joy + 1;
+    return p;
+  }));
+  const jami = natija.topilmalar.length;
+  el("izoh").textContent = jami ? "Belgilangan joyni bosing — izohi shu yerda chiqadi." : "Hech narsa topilmadi.";
+  el("hajm").textContent = `${natija.abzatslar.length} abzats, ${natija.sozlar.toLocaleString("ru-RU")} soʻz` + (natija.kirill ? ". Kirilldan lotinga oʻgirildi." : "");
+  el("tuzat").hidden = !natija.sanoq["imlo"];
+}
+
+function turlarChiz() {
+  el("turlar").replaceChildren(...Object.entries(Q.turlar).map(([tur, tavsif]) => {
+    const li = document.createElement("li"), label = document.createElement("label"), quti = document.createElement("input");
+    const nom = document.createElement("b"), rang = document.createElement("span"), son = document.createElement("span"), izoh = document.createElement("small");
+    quti.type = "checkbox"; quti.checked = !yopiq.has(tur);
+    quti.onchange = () => { quti.checked ? yopiq.delete(tur) : yopiq.add(tur); chiz(); };
+    rang.textContent = tur; rang.className = "t-" + SINF[tur]; nom.append(rang);
+    son.className = "son"; son.textContent = natija.sanoq[tur];
+    izoh.textContent = tavsif;
+    label.className = natija.sanoq[tur] ? "" : "nol";
+    label.append(quti, nom, son, izoh); li.append(label);
+    return li;
+  }));
+}
+
+function ochish(matn) {
+  if (!matn.trim()) { el("xabar").textContent = "Avval matn kiriting yoki fayl tanlang."; el("xom").focus(); return; }
+  el("xabar").textContent = "";
+  natija = tekshir(matn);
+  turlarChiz(); chiz();
+  el("kirish").hidden = true; el("natija").hidden = false;
+  scrollTo(0, 0);
+}
+
+async function faylOch(fayl) {
+  if (!fayl) return;
+  faylNomi = fayl.name.replace(/\.[^.]+$/, "");
+  try {
+    const matn = /\.docx$/i.test(fayl.name) ? await docxMatn(await fayl.arrayBuffer()) : await fayl.text();
+    el("xom").value = matn.replace(/^\uFEFF/, "");
+    ochish(el("xom").value);
+  } catch {
+    el("xabar").textContent = `«${fayl.name}» ochilmadi. Uni .docx yoki .txt (UTF-8) qilib saqlab, qayta urinib koʻring.`;
+  }
+}
+
+el("tekshir").onclick = () => ochish(el("xom").value);
+el("misol").onclick = () => { el("xom").value = MISOL; faylNomi = "misol"; ochish(MISOL); };
+el("fayl").onchange = hodisa => { faylOch(hodisa.target.files[0]); hodisa.target.value = ""; };
+el("orqaga").onclick = () => { el("kirish").hidden = false; el("natija").hidden = true; el("xom").focus(); };
+el("tuzat").onclick = () => { el("xom").value = apostrof(natija.abzatslar.join("\n\n")); ochish(el("xom").value); };
+el("yukla").onclick = () => {
+  const havola = document.createElement("a");
+  havola.href = URL.createObjectURL(new Blob([natija.abzatslar.join("\n\n") + "\n"], { type: "text/plain;charset=utf-8" }));
+  havola.download = faylNomi + "-sayqal.txt";
+  havola.click();
+};
+for (const tur of ["dragover", "dragleave", "drop"]) document.addEventListener(tur, hodisa => {
+  hodisa.preventDefault();
+  el("xom").classList.toggle("ustida", tur === "dragover");
+  if (tur === "drop") faylOch(hodisa.dataTransfer.files[0]);
+});
+</script>
+</body>
+</html>

@@ -18,9 +18,9 @@ Vazifani olishdan oldin issue ostida «Men olaman» deb yozing, shunda ikki kish
 git clone https://github.com/<sizning-akkauntingiz>/uz-sayqal-noshir.git
 cd uz-sayqal-noshir
 python -m venv .venv
-.venv\Scripts\pip install -r requirements.txt
-.venv\Scripts\pip install pytest  # faqat testlar uchun
+.venv\Scripts\pip install -e ".[dev,word]"   # korpus yoki API bilan ishlasangiz: ".[dev,hammasi]"
 .venv\Scripts\python sayqal.py --help
+.venv\Scripts\python -m pytest
 ```
 
 Linux yoki macOS'da `.venv\Scripts\` oʻrniga `.venv/bin/` yoziladi. Python 3.10 yoki undan yangisi kerak (loyiha 3.12 da sinalgan).
@@ -32,7 +32,7 @@ ham ishlaydi, faqat lugʻat, darvoza va korpus ishoralari oʻchadi. Korpusni qur
 
 1. Repo'ni fork qiling va alohida branch oching: `git checkout -b tuzatish/apostrof-istisnosi`.
 2. Oʻzgarishni kichik va bitta maqsadga qaratilgan qiling: bitta PR, bitta masala.
-3. Tekshiring: `python -m compileall -q sayqal sayqal.py` xatosiz oʻtsin, oʻzgartirgan buyruqni haqiqiy matnda ishga tushiring.
+3. Tekshiring: `python -m pytest` xatosiz oʻtsin (GitHub har PR'da buni oʻzi ham tekshiradi), oʻzgartirgan buyruqni haqiqiy matnda ishga tushiring.
 4. PR tavsifida nimani va nega oʻzgartirganingizni, qanday tekshirganingizni yozing. Issue bilan bogʻliq boʻlsa: `Closes #12`.
 
 ## Kod uslubi
@@ -40,7 +40,7 @@ ham ishlaydi, faqat lugʻat, darvoza va korpus ishoralari oʻchadi. Korpusni qur
 - **Nomlar oʻzbekcha.** Funksiya, oʻzgaruvchi va izohlar oʻzbek tilida yoziladi (`tayyorla`, `abzatslar`, `korpus_ishora`). Yangi kod ham shu uslubda boʻlsin.
 - **Imlo.** Matn chiqaradigan joylarda nashriyot standarti: `oʻ`, `gʻ` — U+02BB, tutuq — U+02BC, qoʻshtirnoq « ». Qoidalar: [qoidalar/nashriyot-qoidalari.md](qoidalar/nashriyot-qoidalari.md).
 - **Bir harfli oʻzgaruvchi nomlaridan qoching**, maʼnoli nom bering (`for abzats in abzatslar`, `for i in ...` emas).
-- Yangi kutubxona qoʻshsangiz, `requirements.txt` ga yozing va nega kerakligini PR'da tushuntiring.
+- Asosiy buyruqlar tashqi kutubxonasiz ishlaydi, shunday qolsin. Yangi kutubxona kerak boʻlsa, `requirements.txt` ga va `pyproject.toml` dagi mos ixtiyoriy guruhga yozing va nega kerakligini PR'da tushuntiring.
 
 ## Repoga nima qoʻyilmaydi
 

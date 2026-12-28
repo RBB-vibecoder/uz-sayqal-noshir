@@ -1,0 +1,49 @@
+name: tekshiruv
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.10", "3.12", "3.13"]
+    runs-on: ${{ matrix.os }}
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install -e ".[dev,word]"
+      - run: python -m compileall -q sayqal uz_imlo sayqal.py
+      - run: python -m pytest -q
+      - run: sayqal --help
+      - run: sayqal tekshir namuna/sariq-gulqogoz/tarjima.txt --qisqa
+
+  paket:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install build
+      - run: python -m build
+      - name: Wheel toza muhitda ishlaydimi
+        run: |
+          python -m venv /tmp/toza
+          /tmp/toza/bin/pip install dist/*.whl
+          cp -r namuna /tmp/namuna && cd /tmp
+          /tmp/toza/bin/sayqal tekshir namuna/sariq-gulqogoz/tarjima.txt --qisqa
+          /tmp/toza/bin/sayqal tayyorla namuna/sariq-gulqogoz
+          /tmp/toza/bin/sayqal oyna --chiqish oyna.html
+          test -s oyna.html && test -s ish/sariq-gulqogoz/korsatma.md

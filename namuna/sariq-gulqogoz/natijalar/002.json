@@ -1,0 +1,573 @@
+[
+ {
+  "id": 68,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 69,
+  "ozgarmagan": false,
+  "taklif": "",
+  "ozgarishlar": [
+   {
+    "oldin": "Jonsiz narsada bunchalik",
+    "keyin": "Jonsiz narsalarda bunchalik",
+    "tur": "grammatika",
+    "sabab": "keyingi «ularning» koʻplikda, ot birlikda edi"
+   }
+  ],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 70,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 71,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 72,
+  "ozgarmagan": false,
+  "taklif": "",
+  "ozgarishlar": [
+   {
+    "oldin": "undagi bolalar jihozlarini",
+    "keyin": "undan bolalar jihozlarini",
+    "tur": "gap mantiqi",
+    "sabab": "«undagi bolalar» ega boʻlib oʻqilardi: jihozni bolalar olib chiqqandek"
+   }
+  ],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 73,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 74,
+  "ozgarmagan": false,
+  "taklif": "",
+  "ozgarishlar": [
+   {
+    "oldin": "Xonada topganimiz yolgʻiz shu katta, ogʻir karavot esa goʻyo",
+    "keyin": "Xonada biz topgan yagona narsa — shu katta, ogʻir karavot — goʻyo",
+    "tur": "oʻqiluvchanlik",
+    "sabab": "«topganimiz yolgʻiz shu … esa» qurilmasida ega aniq emas, oʻquvchi qoqiladi"
+   }
+  ],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 75,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 76,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 77,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 78,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 79,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 80,
+  "ozgarmagan": false,
+  "taklif": "",
+  "ozgarishlar": [
+   {
+    "oldin": "chunki u faqat",
+    "keyin": "chunki faqat",
+    "tur": "takror",
+    "sabab": "bir gapda «u» ikki marta"
+   }
+  ],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 81,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 82,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 83,
+  "ozgarmagan": false,
+  "taklif": "",
+  "ozgarishlar": [
+   {
+    "oldin": "ozgina odamlar bilan",
+    "keyin": "ozgina odam bilan",
+    "tur": "grammatika",
+    "sabab": "«ozgina»dan keyin ot birlikda keladi"
+   }
+  ],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 84,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 85,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 86,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 87,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 88,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 89,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 90,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 91,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 92,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 93,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 94,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 95,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 96,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 97,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 98,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 99,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": "«oq isitma tutgandek» oʻquvchiga notanish boʻlishi mumkin (alahlash maʼnosidami?). Taxmin qilib oʻzgartirilmadi, muharrir koʻrsin."
+ },
+ {
+  "id": 100,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 101,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 102,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 103,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 104,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 105,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 106,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 107,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 108,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 109,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 110,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 111,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 112,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 113,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 114,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 115,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 116,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 117,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 118,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 119,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 120,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 121,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 122,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 123,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 124,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 125,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": "Ayol haqida bu yerda va 190, 198–202, 206, 207-abzatslarda «emakla-», 192 va 246 dan keyin «oʻrmala-» ishlatilgan. Bu ataylabmi yoki birxillashtirish kerakmi — butun kitob boʻyicha muharrir hal qiladi."
+ },
+ {
+  "id": 126,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 127,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 128,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 129,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 130,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 131,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 132,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 133,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ },
+ {
+  "id": 134,
+  "ozgarmagan": true,
+  "taklif": "",
+  "ozgarishlar": [],
+  "sodiqlik": "toliq",
+  "izoh": ""
+ }
+]

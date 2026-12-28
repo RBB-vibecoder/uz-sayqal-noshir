@@ -1,0 +1,8 @@
+# asl = tarjima: bu soʻzlar oʻzgartirilmaydi
+John = Jon
+Jennie = Jenni
+Jane = Jeyn
+Mary = Meri
+Weir Mitchell = Uir Mitchell
+wallpaper = gulqogʻoz
+nursery = bolalar xonasi
